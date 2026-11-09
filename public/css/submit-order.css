@@ -1,0 +1,175 @@
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Container Styles */
+.container {
+    padding: 20px;
+}
+
+/* Card Styles */
+.card {
+    background-color: #272727;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: #fff;
+}
+
+/* Card Content: Two Column Layout */
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Card Column: Left - Main Image */
+.card-column {
+    width: 50%;
+    border-radius: 10px;
+}
+.main-image {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+}
+
+/* Card Column: Right - Price, Profit, Total */
+.details-column {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-text h3 {
+    font-size: 18px;
+    color: #d8968d;
+    margin: 0;
+}
+
+.detail-text p {
+    margin: 0;
+    font-size: 16px;
+    color: #fff;
+}
+
+/* Rating Section */
+.rating-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between the title and stars */
+}
+
+.rating-section h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #fff;
+}
+
+.rating {
+    margin-left: 40px;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.rating input[type="radio"] {
+    display: none;
+}
+
+.rating label.star {
+    font-size: 30px;
+    color: #d8968d;
+    cursor: pointer;
+}
+
+.rating input[type="radio"]:checked ~ label.star,
+.rating label.star:hover,
+.rating label.star:hover ~ label.star {
+    color: #fff;
+}
+
+/* Feedback Section */
+.feedback-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.feedback-section h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #fff;
+}
+
+#feedback {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    background-color: #272727;
+    color: #fff;
+}
+.overpriced-amount {
+    color: red;
+}
+
+/* Submit Section */
+.submit-section {
+    display: flex;
+    justify-content: center;
+    width: 100%; /* Ensure full width */
+    padding: 0; /* Remove unnecessary padding for this element */
+    box-sizing: border-box; /* Include padding and border in width */
+}
+
+/* Ensure the form is full width */
+.submit-section form {
+    width: 100%; /* Make the form take full width */
+    display: flex;
+    justify-content: center;
+}
+
+.submit-btn {
+    background-color: #272727;
+    box-shadow: 0 0 10px #d8968d;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+    width: 90%; /* Full width */
+    max-width: 400px; /* Limit width for larger screens */
+    text-align: center;
+}
+
+.submit-btn:hover {
+    background-color: #d8968d;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #272727;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    position: relative;
+    margin-top: 20px;
+}
