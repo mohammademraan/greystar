@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Records</title>
+    <title>Records - Greystar</title>
+    <!-- Google Fonts: Manrope & Newsreader -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Greystar Design System -->
+    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}">
     <style>
         * {
             margin: 0;
@@ -13,99 +20,145 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: #f8f9fa;
-            color: #333333;
-            padding-bottom: 120px; /* extra space for fixed footer */
+            font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #F8FAFC;
+            color: var(--color-ink, #0A2245);
+            padding-bottom: 90px;
+            min-height: 100vh;
         }
 
-        :root { --header-top: 72px; } /* safe default header height for sticky offset */
-
-        /* Header */
+        /* Top Header */
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px;
-            background: #ffffff;
-            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(10, 34, 69, 0.08);
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 100;
         }
 
-        .logo {
-            font-size: 18px;
-            font-weight: 700;
-            color: #333333;
+        .header-left {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 16px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #F1F5F9;
+            color: #0A2245;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #0077D4;
+            color: #ffffff;
+        }
+
+        .header-top .logo img {
+            height: 28px;
+            width: auto;
+            display: block;
         }
 
         .user-icon {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0A2245 0%, #0077D4 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 20px;
+            font-size: 16px;
             cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .user-icon:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+
+        /* Container */
+        .records-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .page-title-row {
+            margin-bottom: 20px;
+        }
+
+        .page-title-row h1 {
+            font-family: var(--font-heading);
+            font-size: 26px;
+            font-weight: 800;
+            color: #0A2245;
+            letter-spacing: -0.02em;
+        }
+
+        .page-title-row p {
+            color: #64748B;
+            font-size: 14px;
+            margin-top: 4px;
         }
 
         /* Tabs */
         .tabs-container {
             background: #ffffff;
-            padding: 0;
-            border-bottom: 2px solid #f0f0f0;
+            border-radius: 16px;
+            padding: 6px;
             display: flex;
+            gap: 6px;
+            box-shadow: 0 4px 16px rgba(10, 34, 69, 0.04);
+            border: 1px solid rgba(10, 34, 69, 0.08);
+            margin-bottom: 24px;
             overflow-x: auto;
-            gap: 0;
-            position: sticky;
-            top: var(--header-top); /* offset by dynamic header height */
-            margin-top: var(--header-top); /* ensure initial position below header */
-            z-index: 70; /* above header so it never gets hidden */
-            align-items: center;
         }
 
         .tab-button {
             flex: 1;
-            min-width: 80px;
-            padding: 14px 16px;
+            min-width: 90px;
+            padding: 10px 16px;
             border: none;
             background: transparent;
             cursor: pointer;
-            color: #999999;
+            color: #64748B;
+            font-family: var(--font-heading);
             font-size: 14px;
-            font-weight: 600;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s ease;
+            font-weight: 700;
+            border-radius: 12px;
+            transition: all 0.25s ease;
             white-space: nowrap;
             text-align: center;
         }
 
         .tab-button.active {
-            color: #6e6bff;
-            border-bottom-color: #6e6bff;
+            background: #0077D4;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 119, 212, 0.25);
         }
 
         .tab-button:hover:not(.active) {
-            color: #666666;
-        }
-
-        .tab-button:active {
-            background: #f5f7fc;
+            background: #F1F5F9;
+            color: #0A2245;
         }
 
         /* Content Area */
-        .content-area {
-            padding: 16px;
-            max-width: 100%;
-        }
-
         .tab-content {
             display: none;
         }
@@ -114,100 +167,134 @@
             display: block;
         }
 
+        /* Timestamp */
+        .order-timestamp {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748B;
+            margin: 0 4px 8px 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         /* Order Card */
         .order-card {
             background: #ffffff;
-            border-radius: 12px;
-            padding: 14px 18px;
+            border-radius: 20px;
+            padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 12px 40px rgba(16,24,40,0.06);
+            box-shadow: 0 8px 24px rgba(10, 34, 69, 0.05);
+            border: 1px solid rgba(10, 34, 69, 0.08);
             display: flex;
-            gap: 16px;
+            gap: 20px;
             align-items: flex-start;
             position: relative;
-            border: 1px solid rgba(110,107,255,0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .order-card:hover {
-            box-shadow: 0 18px 50px rgba(16,24,40,0.08);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(10, 34, 69, 0.09);
         }
-
-        /* timestamp sits above the card */
-        .order-timestamp {
-            font-size: 13px;
-            color: #9aa0a6;
-            margin: 6px 6px 10px 6px;
-            display: block;
-        }
-
-        /* header right column (stars + badge) */
-        .order-header .right-block{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-        .order-header .title-block{min-width:0}
-
-        .order-rating{display:flex;gap:6px;align-items:center}
-        .order-rating i{color:#ffc107;font-size:14px}
-
-        /* status badge moved to top-right */
-        .status-badge{position:absolute;top:14px;right:14px;display:inline-block;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:700;background:#6e6bff;color:#fff;box-shadow:0 8px 24px rgba(110,107,255,0.12)}
-        .status-badge.pending{background:#ffc107;color:#2b2b2b;box-shadow:none}
-        .status-badge.undone{background:#f1f1f5;color:#6b6b74}
-        .status-badge.completed{background:#22c55e;color:#fff;box-shadow:none}
-
-        .stat-value{font-size:14px;font-weight:700;color:#6e6bff}
-
-        /* small visual divider similar to screenshot */
-        .order-card .card-divider{height:1px;background:#f4f5f9;border-radius:2px;margin:12px 0}
-
-
 
         .order-image {
-            width: 80px;
-            height: 80px;
-            border-radius: 8px;
-            object-fit: cover;
-            background: #f5f7fc;
+            width: 88px;
+            height: 88px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #F1F5F9;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
             flex-shrink: 0;
+            border: 1px solid rgba(10, 34, 69, 0.06);
+        }
+
+        .order-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .order-content {
             flex: 1;
+            min-width: 0;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .order-title {
-            font-size: 15px;
-            font-weight: 600;
-            color: #333333;
-            margin-bottom: 8px;
-            line-height: 1.4;
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 800;
+            color: #0A2245;
+            margin-bottom: 4px;
+            line-height: 1.35;
         }
 
         .order-amount {
             font-size: 14px;
-            color: #666666;
-            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0077D4;
         }
 
         .order-rating {
-            display: flex;
+            display: inline-flex;
             gap: 2px;
-            margin-bottom: 0;
+            margin-top: 4px;
         }
 
         .order-rating i {
-            color: #ffc107;
-            font-size: 14px;
+            color: #F0B323;
+            font-size: 12px;
         }
 
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-badge.pending {
+            background: #FFF7ED;
+            color: #C2410C;
+            border: 1px solid #FFEDD5;
+        }
+
+        .status-badge.completed {
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #DCFCE7;
+        }
+
+        .status-badge.undone {
+            background: #F8FAFC;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+        }
+
+        /* Order Stats Grid */
         .order-stats {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 12px;
+            gap: 12px;
+            background: #F8FAFC;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
         }
 
         .stat-item {
@@ -216,189 +303,326 @@
         }
 
         .stat-label {
-            font-size: 12px;
-            color: #999999;
-            margin-bottom: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 2px;
         }
 
         .stat-value {
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #0A2245;
+        }
+
+        .stat-value.accent {
+            color: #0077D4;
+        }
+
+        /* Submit Button */
+        .submit-btn-gs {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #0077D4 0%, #005699 100%);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 15px;
             font-weight: 700;
-            color: #6e6bff;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 119, 212, 0.3);
+            transition: all 0.25s ease;
         }
 
-        .order-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-            position: relative;
+        .submit-btn-gs:hover {
+            background: linear-gradient(135deg, #005699 0%, #003e70 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 119, 212, 0.4);
+            color: #ffffff;
         }
-
-        /* status-badge styles updated above (see .status-badge definition) */
 
         /* Empty State */
         .empty-state {
             text-align: center;
-            padding: 60px 16px;
-            color: #999999;
+            padding: 60px 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px dashed rgba(10, 34, 69, 0.15);
         }
 
         .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-            opacity: 0.5;
+            font-size: 40px;
+            color: #94A3B8;
+            margin-bottom: 12px;
         }
 
-        /* Bottom Navigation styles moved to footer partial to avoid duplication */
+        .empty-state p {
+            color: #64748B;
+            font-size: 15px;
+            font-weight: 600;
+        }
 
-        /* Responsive */
-        @media (max-width: 480px) {
+        /* Bottom Mobile Bar */
+        .gs-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(10, 34, 69, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 16px;
+            z-index: 999;
+        }
+
+        .gs-bottom-bar a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            gap: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .gs-bottom-bar a i {
+            font-size: 18px;
+        }
+
+        .gs-bottom-bar a.active,
+        .gs-bottom-bar a:hover {
+            color: #0077D4;
+        }
+
+        @media (max-width: 576px) {
             .order-card {
                 flex-direction: column;
-                gap: 12px;
-            }
-
-            .order-timestamp {
-                position: relative;
-                top: auto;
-                right: auto;
-                text-align: left;
-                margin-bottom: 8px;
+                gap: 14px;
+                padding: 16px;
             }
 
             .order-image {
-                width: 60px;
-                height: 60px;
-                font-size: 28px;
-            }
-
-            .order-title {
-                font-size: 13px;
+                width: 64px;
+                height: 64px;
             }
 
             .order-stats {
                 grid-template-columns: 1fr 1fr;
-                gap: 12px;
             }
-
-            .tab-button {
-                padding: 12px;
-                font-size: 12px;
-            }
-        }
-
-        .submit-btn {
-            background: #6e6bff;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            background: #5a5ac7;
-        }
-
-        /* Bootstrap-like button styles */
-        .btn {
-            display: inline-block;
-            font-weight: 400;
-            color: #212529;
-            text-align: center;
-            vertical-align: middle;
-            cursor: pointer;
-            background-color: transparent;
-            border: 1px solid transparent;
-            padding: 0.375rem 0.75rem;
-            font-size: 1rem;
-            line-height: 1.5;
-            border-radius: 0.25rem;
-            transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-        }
-
-        .btn-primary {
-            color: #fff;
-            background-color: #007bff;
-            border-color: #007bff;
-        }
-
-        .btn-primary:hover {
-            color: #fff;
-            background-color: #0069d9;
-            border-color: #0062cc;
-        }
-
-        .btn-block {
-            display: block;
-            width: 100%;
-        }
-
-        .btn-lg {
-            padding: 0.5rem 1rem;
-            font-size: 1.25rem;
-            line-height: 1.5;
-            border-radius: 0.3rem;
         }
     </style>
 </head>
 <body>
     <!-- Header -->
-    <div class="header-top">
-        <div class="logo">
-            <a href="/dashboard">
-                <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" style="height:24px;" />
+    <header class="header-top">
+        <div class="header-left">
+            <a href="{{ url('/dashboard') }}" class="back-btn" title="Back to Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
             </a>
+            <div class="logo">
+                <a href="{{ url('/dashboard') }}">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" />
+                </a>
+            </div>
         </div>
-        <div class="user-icon">
-            <i class="fas fa-user"></i>
+        <a href="{{ url('/profile') }}" class="user-icon" title="View Profile">
+            <i class="fa-solid fa-user"></i>
+        </a>
+    </header>
+
+    <main class="records-container">
+        <div class="page-title-row">
+            <h1>Transaction Records</h1>
+            <p>Review and submit pending orders and explore your completion history.</p>
         </div>
-    </div>
 
-    <!-- Tabs Navigation -->
-    <div class="tabs-container">
-        <button class="tab-button active" onclick="switchTab('all')">All</button>
-        <button class="tab-button" onclick="switchTab('pending')">Pending</button>
-        <button class="tab-button" onclick="switchTab('completed')">Completed</button>
-        <button class="tab-button" onclick="switchTab('undone')">Undone</button>
-    </div>
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="switchTab('all')">All Records</button>
+            <button class="tab-button" onclick="switchTab('pending')">Pending</button>
+            <button class="tab-button" onclick="switchTab('completed')">Completed</button>
+            <button class="tab-button" onclick="switchTab('undone')">Undone</button>
+        </div>
 
-    <!-- Content Area -->
-    <div class="content-area">
-        <!-- All Tab -->
-        <div id="all" class="tab-content active">
-            @if ($oneIncompleteOrder || $completedOrders->isNotEmpty() || $onHoldOrders->isNotEmpty())
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- All Tab -->
+            <div id="all" class="tab-content active">
+                @if ($oneIncompleteOrder || $completedOrders->isNotEmpty() || $onHoldOrders->isNotEmpty())
+                    @if ($oneIncompleteOrder)
+                        <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $oneIncompleteOrder->created_at->format('Y-m-d H:i:s') }}</div>
+                        <div class="order-card">
+                            <div class="order-image">
+                                @if(isset($oneIncompleteOrder->orderList->image))
+                                    <img src="{{ asset('OrderImages/' . $oneIncompleteOrder->orderList->image) }}" alt="Order">
+                                @else
+                                    <img src="{{ asset('assets/images/123.webp') }}" alt="Order">
+                                @endif
+                            </div>
+                            <div class="order-content">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-title">{{ $oneIncompleteOrder->orderList->title ?? 'Order' }}</div>
+                                        <div class="order-amount">VIEWS {{ number_format($oneIncompleteOrder->orderList->price ?? 0, 2) }}</div>
+                                        <div class="order-rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge pending"><i class="fa-solid fa-circle-notch fa-spin"></i> Pending</span>
+                                </div>
+                                <div class="order-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Amount</span>
+                                        <span class="stat-value">VIEWS {{ number_format($oneIncompleteOrder->orderList->price ?? 0, 2) }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Commission</span>
+                                        @php
+                                            $commissionRate = in_array($oneIncompleteOrder->orderList->id, $selectedOrderIds ?? []) ? 0.30 : ($membership->commission / 100);
+                                            $commission = ($oneIncompleteOrder->orderList->price ?? 0) * $commissionRate;
+                                        @endphp
+                                        <span class="stat-value accent">VIEWS {{ number_format($commission, 2) }}</span>
+                                    </div>
+                                </div>
+
+                                <form method="POST" action="{{ ($oneIncompleteOrder->orderList->price > $funds) ? route('support') : route('submit.order') }}">
+                                    @csrf
+                                    <input type="hidden" name="order_id" value="{{ $oneIncompleteOrder->order_id }}" />
+                                    <input type="hidden" name="commission" value="{{ $commission }}" />
+                                    <button type="submit" class="submit-btn-gs">Submit Order</button>
+                                </form>
+                            </div>
+                        </div>
+                    @endif
+
+                    @foreach ($completedOrders as $order)
+                        <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $order['created_at'] }}</div>
+                        <div class="order-card">
+                            <div class="order-image">
+                                @if(isset($order['image']))
+                                    <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order">
+                                @else
+                                    <i class="fa-solid fa-box-open text-muted fa-2x"></i>
+                                @endif
+                            </div>
+                            <div class="order-content">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
+                                        <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
+                                        <div class="order-rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge completed"><i class="fa-solid fa-check"></i> Completed</span>
+                                </div>
+                                <div class="order-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Amount</span>
+                                        <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Commission</span>
+                                        <span class="stat-value accent">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                    @foreach ($onHoldOrders as $order)
+                        <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $order['created_at'] }}</div>
+                        <div class="order-card">
+                            <div class="order-image">
+                                @if(isset($order['image']))
+                                    <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order">
+                                @else
+                                    <i class="fa-solid fa-box-open text-muted fa-2x"></i>
+                                @endif
+                            </div>
+                            <div class="order-content">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
+                                        <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
+                                        <div class="order-rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge undone"><i class="fa-solid fa-pause"></i> Undone</span>
+                                </div>
+                                <div class="order-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Amount</span>
+                                        <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Commission</span>
+                                        <span class="stat-value accent">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <p>No orders yet</p>
+                    </div>
+                @endif
+            </div>
+
+            <!-- Pending Tab -->
+            <div id="pending" class="tab-content">
                 @if ($oneIncompleteOrder)
-                    <div class="order-timestamp">{{ $oneIncompleteOrder->created_at->format('Y-m-d H:i:s') }}</div>
+                    <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $oneIncompleteOrder->created_at->format('Y-m-d H:i:s') }}</div>
                     <div class="order-card">
                         <div class="order-image">
                             @if(isset($oneIncompleteOrder->orderList->image))
-                                <img src="{{ asset('OrderImages/' . $oneIncompleteOrder->orderList->image) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img src="{{ asset('OrderImages/' . $oneIncompleteOrder->orderList->image) }}" alt="Order">
                             @else
-                                <img src="{{ asset('assets/images/123.webp') }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
+                                <i class="fa-solid fa-box-open text-muted fa-2x"></i>
                             @endif
                         </div>
                         <div class="order-content">
                             <div class="order-header">
-                                <div class="title-block">
+                                <div>
                                     <div class="order-title">{{ $oneIncompleteOrder->orderList->title ?? 'Order' }}</div>
                                     <div class="order-amount">VIEWS {{ number_format($oneIncompleteOrder->orderList->price ?? 0, 2) }}</div>
-                                </div>
-                                <div class="right-block">
                                     <div class="order-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
                                     </div>
-                                    <span class="status-badge pending">Pending</span>
                                 </div>
+                                <span class="status-badge pending"><i class="fa-solid fa-circle-notch fa-spin"></i> Pending</span>
                             </div>
                             <div class="order-stats">
                                 <div class="stat-item">
@@ -411,291 +635,165 @@
                                         $commissionRate = in_array($oneIncompleteOrder->orderList->id, $selectedOrderIds ?? []) ? 0.30 : ($membership->commission / 100);
                                         $commission = ($oneIncompleteOrder->orderList->price ?? 0) * $commissionRate;
                                     @endphp
-                                    <span class="stat-value">VIEWS {{ number_format($commission, 2) }}</span>
+                                    <span class="stat-value accent">VIEWS {{ number_format($commission, 2) }}</span>
                                 </div>
                             </div>
 
-                            <!-- Submit action for pending task -->
-                            <div class="mt-3">
-                                <form method="POST" action="{{ ($oneIncompleteOrder->orderList->price > $funds) ? route('support') : route('submit.order') }}">
-                                    @csrf
-                                    <input type="hidden" name="order_id" value="{{ $oneIncompleteOrder->order_id }}" />
-                                    <input type="hidden" name="commission" value="{{ $commission }}" />
-                                    <button type="submit" class="btn btn-primary btn-block btn-lg">Submit</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                @endif
-
-                @foreach ($completedOrders as $order)
-                    <div class="order-card">
-                        <div class="order-timestamp">{{ $order['created_at'] }}</div>
-                        <div class="order-image">
-                            @if(isset($order['image']))
-                                <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
-                            @else
-                                ðŸ“¦
-                            @endif
-                        </div>
-                        <div class="order-content">
-                            <div class="order-header">
-                                <div>
-                                    <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
-                                    <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
-                                    <div class="order-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                                <span class="status-badge completed">Completed</span>
-                            </div>
-                            <div class="order-stats">
-                                <div class="stat-item">
-                                    <span class="stat-label">Total Amount</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label">Commission</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-
-                @foreach ($onHoldOrders as $order)
-                    <div class="order-card">
-                        <div class="order-timestamp">{{ $order['created_at'] }}</div>
-                        <div class="order-image">
-                            @if(isset($order['image']))
-                                <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
-                            @else
-                                ðŸ“¦
-                            @endif
-                        </div>
-                        <div class="order-content">
-                            <div class="order-header">
-                                <div>
-                                    <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
-                                    <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
-                                    <div class="order-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                                <span class="status-badge undone">Undone</span>
-                            </div>
-                            <div class="order-stats">
-                                <div class="stat-item">
-                                    <span class="stat-label">Total Amount</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label">Commission</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            @else
-                <div class="empty-state">
-                    <div class="empty-state-icon">ðŸ“‹</div>
-                    <p>No orders yet</p>
-                </div>
-            @endif
-        </div>
-
-        <!-- Pending Tab -->
-        <div id="pending" class="tab-content">
-            @if ($oneIncompleteOrder)
-                <div class="order-timestamp">{{ $oneIncompleteOrder->created_at->format('Y-m-d H:i:s') }}</div>
-                <div class="order-card">
-                    <div class="order-image">
-                        @if(isset($oneIncompleteOrder->orderList->image))
-                            <img src="{{ asset('OrderImages/' . $oneIncompleteOrder->orderList->image) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
-                        @else
-                            ðŸ“¦
-                        @endif
-                    </div>
-                    <div class="order-content">
-                        <div class="order-header">
-                            <div class="title-block">
-                                <div class="order-title">{{ $oneIncompleteOrder->orderList->title ?? 'Order' }}</div>
-                                <div class="order-amount">VIEWS {{ number_format($oneIncompleteOrder->orderList->price ?? 0, 2) }}</div>
-                            </div>
-                            <div class="right-block">
-                                <div class="order-rating">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <span class="status-badge pending">Pending</span>
-                            </div>
-                        </div>
-                        <div class="order-stats">
-                            <div class="stat-item">
-                                <span class="stat-label">Total Amount</span>
-                                <span class="stat-value">VIEWS {{ number_format($oneIncompleteOrder->orderList->price ?? 0, 2) }}</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-label">Commission</span>
-                                @php
-                                    $commissionRate = in_array($oneIncompleteOrder->orderList->id, $selectedOrderIds ?? []) ? 0.30 : ($membership->commission / 100);
-                                    $commission = ($oneIncompleteOrder->orderList->price ?? 0) * $commissionRate;
-                                @endphp
-                                <span class="stat-value">VIEWS {{ number_format($commission, 2) }}</span>
-                            </div>
-                        </div>
-
-                        <!-- submit button for pending order -->
-                        <div class="mt-3">
                             <form method="POST" action="{{ ($oneIncompleteOrder->orderList->price > $funds) ? route('support') : route('submit.order') }}">
                                 @csrf
                                 <input type="hidden" name="order_id" value="{{ $oneIncompleteOrder->id }}" />
                                 <input type="hidden" name="commission" value="{{ $commission }}" />
-                                <button type="submit" class="btn btn-primary btn-block btn-lg">Submit</button>
+                                <button type="submit" class="submit-btn-gs">Submit Order</button>
                             </form>
                         </div>
                     </div>
-                </div>
-            @else
-                <div class="empty-state">
-                    <div class="empty-state-icon">ðŸ“‹</div>
-                    <p>No pending orders</p>
-                </div>
-            @endif
-        </div>
-
-        <!-- Completed Tab -->
-        <div id="completed" class="tab-content">
-            @if ($completedOrders->isNotEmpty())
-                @foreach ($completedOrders as $order)
-                    <div class="order-timestamp">{{ $order['created_at'] }}</div>
-                    <div class="order-card">
-                        <div class="order-image">
-                            @if(isset($order['image']))
-                                <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
-                            @else
-                                ðŸ“¦
-                            @endif
-                        </div>
-                        <div class="order-content">
-                            <div class="order-header">
-                                <div class="title-block">
-                                    <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
-                                    <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
-                                </div>
-                                <div class="right-block">
-                                    <div class="order-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                    <span class="status-badge completed">Completed</span>
-                                </div>
-                            </div>
-                            <div class="order-stats">
-                                <div class="stat-item">
-                                    <span class="stat-label">Total Amount</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label">Commission</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
-                                </div>
-                            </div>
-                        </div>
+                @else
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <p>No pending orders</p>
                     </div>
-                @endforeach
-            @else
-                <div class="empty-state">
-                    <div class="empty-state-icon">ðŸ“‹</div>
-                    <p>No completed orders</p>
-                </div>
-            @endif
-        </div>
+                @endif
+            </div>
 
-        <!-- Undone Tab -->
-        <div id="undone" class="tab-content">
-            @if ($onHoldOrders->isNotEmpty())
-                @foreach ($onHoldOrders as $order)
-                    <div class="order-timestamp">{{ $order['created_at'] }}</div>
-                    <div class="order-card">
-                        <div class="order-image">
-                            @if(isset($order['image']))
-                                <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order" style="width: 100%; height: 100%; object-fit: cover;">
-                            @else
-                                ðŸ“¦
-                            @endif
-                        </div>
-                        <div class="order-content">
-                            <div class="order-header">
-                                <div class="title-block">
-                                    <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
-                                    <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
-                                </div>
-                                <div class="right-block">
-                                    <div class="order-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
+            <!-- Completed Tab -->
+            <div id="completed" class="tab-content">
+                @if ($completedOrders->isNotEmpty())
+                    @foreach ($completedOrders as $order)
+                        <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $order['created_at'] }}</div>
+                        <div class="order-card">
+                            <div class="order-image">
+                                @if(isset($order['image']))
+                                    <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order">
+                                @else
+                                    <i class="fa-solid fa-box-open text-muted fa-2x"></i>
+                                @endif
+                            </div>
+                            <div class="order-content">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
+                                        <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
+                                        <div class="order-rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
                                     </div>
-                                    <span class="status-badge undone">Undone</span>
+                                    <span class="status-badge completed"><i class="fa-solid fa-check"></i> Completed</span>
                                 </div>
-                            </div>
-                            <div class="order-stats">
-                                <div class="stat-item">
-                                    <span class="stat-label">Total Amount</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label">Commission</span>
-                                    <span class="stat-value">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
+                                <div class="order-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Amount</span>
+                                        <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Commission</span>
+                                        <span class="stat-value accent">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    @endforeach
+                @else
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <p>No completed orders yet</p>
                     </div>
-                @endforeach
-            @else
-                <div class="empty-state">
-                    <div class="empty-state-icon">ðŸ“‹</div>
-                    <p>No undone orders</p>
-                </div>
-            @endif
+                @endif
+            </div>
+
+            <!-- Undone Tab -->
+            <div id="undone" class="tab-content">
+                @if ($onHoldOrders->isNotEmpty())
+                    @foreach ($onHoldOrders as $order)
+                        <div class="order-timestamp"><i class="fa-regular fa-clock"></i> {{ $order['created_at'] }}</div>
+                        <div class="order-card">
+                            <div class="order-image">
+                                @if(isset($order['image']))
+                                    <img src="{{ asset('OrderImages/' . $order['image']) }}" alt="Order">
+                                @else
+                                    <i class="fa-solid fa-box-open text-muted fa-2x"></i>
+                                @endif
+                            </div>
+                            <div class="order-content">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-title">{{ $order['title'] ?? 'Order' }}</div>
+                                        <div class="order-amount">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</div>
+                                        <div class="order-rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge undone"><i class="fa-solid fa-pause"></i> Undone</span>
+                                </div>
+                                <div class="order-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Amount</span>
+                                        <span class="stat-value">VIEWS {{ number_format($order['price'] ?? 0, 2) }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Commission</span>
+                                        <span class="stat-value accent">VIEWS {{ number_format($order['commission'] ?? 0, 2) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <p>No undone orders</p>
+                    </div>
+                @endif
+            </div>
         </div>
-    </div>
+    </main>
+
+    <!-- Bottom Mobile Bar -->
+    <nav class="gs-bottom-bar" aria-label="Bottom Navigation">
+        <a href="{{ url('/dashboard') }}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{{ url('/data-optimization') }}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Lots</span>
+        </a>
+        <a href="{{ url('/history') }}" class="active">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>History</span>
+        </a>
+        <a href="{{ url('/wallet-information') }}">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Wallet</span>
+        </a>
+        <a href="{{ url('/profile') }}">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
 
     <script>
         function switchTab(tabName) {
-            // Hide all tabs
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
             });
-
-            // Remove active from all buttons
             document.querySelectorAll('.tab-button').forEach(btn => {
                 btn.classList.remove('active');
             });
-
-            // Show selected tab
-            document.getElementById(tabName).classList.add('active');
-
-            // Add active to clicked button
-            event.target.classList.add('active');
+            const targetTab = document.getElementById(tabName);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
         }
     </script>
 </body>

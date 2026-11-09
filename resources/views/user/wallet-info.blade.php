@@ -38,20 +38,20 @@
                         <div class="row">
                             <div class="col-lg-12">
 
-                                <div class="card shadow-sm border-0">
-                                    <div class="card-body">
+                                <div class="card shadow-sm border-0" style="border-radius: 24px; background: #ffffff; border: 1px solid rgba(10, 34, 69, 0.08); overflow: hidden;">
+                                    <div class="card-body p-4 p-md-5">
 
                                         {{-- Session messages --}}
                                         @if (session('error'))
-                                            <div class="alert alert-danger">{{ session('error') }}</div>
+                                            <div class="alert alert-danger" style="border-radius: 12px;">{{ session('error') }}</div>
                                         @endif
                                         @if (session('success'))
-                                            <div class="alert alert-success">{{ session('success') }}</div>
+                                            <div class="alert alert-success" style="border-radius: 12px;">{{ session('success') }}</div>
                                         @endif
 
                                         {{-- Validation errors --}}
                                         @if ($errors->any())
-                                            <div class="alert alert-danger">
+                                            <div class="alert alert-danger" style="border-radius: 12px;">
                                                 <ul class="mb-0">
                                                     @foreach ($errors->all() as $error)
                                                         <li>{{ $error }}</li>
@@ -60,14 +60,16 @@
                                             </div>
                                         @endif
 
-                                        <div class="balance-section mb-3 text-center">
-                                            <h3 class="mb-0">{{ Auth::user()->name }} - Wallet Settings</h3>
-                                            <p class="small text-muted">Set your withdrawal address and contact details</p>
+                                        <div class="balance-section mb-4 text-center">
+                                            <span class="badge px-3 py-2 rounded-pill mb-2" style="background: rgba(0, 119, 212, 0.1); color: #0077D4; font-weight: 700;">WALLET SETTINGS</span>
+                                            <h3 class="fw-bold mb-1" style="font-family: var(--font-heading); color: #0A2245;">{{ Auth::user()->name }}'s Withdrawal Destination</h3>
+                                            <p class="text-muted small">Bind your cryptocurrency wallet to securely receive automated withdrawals</p>
                                         </div>
 
                                         @if($hasWallet)
-                                            <div class="alert alert-info">
-                                                Your wallet information is already saved and is currently locked. If you need to change it, please contact support.
+                                            <div class="alert alert-info d-flex align-items-center gap-2 mb-4" style="border-radius: 12px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF;">
+                                                <i class="fa fa-lock fa-lg"></i>
+                                                <div>Your wallet details are verified and locked for your security. To update your bound address, please contact Concierge Support.</div>
                                             </div>
                                         @endif
 
@@ -76,55 +78,55 @@
                                             @csrf
 
                                             <div class="mb-3">
-                                                <label for="vallet-address" class="form-label">Wallet Address</label>
+                                                <label for="vallet-address" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Wallet Address</label>
                                                 <input
                                                     type="text"
                                                     id="vallet-address"
                                                     name="vallet-address"
                                                     value="{{ $valletAddress }}"
-                                                    placeholder="Enter your wallet address"
-                                                    class="form-control"
+                                                    placeholder="Enter your public wallet address"
+                                                    class="form-control form-control-lg font-monospace"
+                                                    style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15); font-size: 14px;"
                                                     @if($hasWallet) disabled aria-disabled="true" @endif
                                                     required
                                                 >
                                             </div>
 
                                             <div class="mb-3">
-                                                <label for="phone-number" class="form-label">Phone Number</label>
+                                                <label for="phone-number" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Contact Telephone Number</label>
                                                 <input
                                                     type="tel"
                                                     id="phone-number"
                                                     name="phone-number"
                                                     value="{{ $phoneNumber }}"
-                                                    placeholder="Enter your phone number"
-                                                    class="form-control"
+                                                    placeholder="+1 (555) 000-0000"
+                                                    class="form-control form-control-lg"
+                                                    style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15); font-size: 14px;"
                                                     @if($hasWallet) disabled aria-disabled="true" @endif
                                                     required
                                                 >
                                             </div>
 
-                                            <div class="row g-3">
+                                            <div class="row g-3 mb-4">
                                                 <div class="col-md-6">
-                                                    <label for="currency" class="form-label">Currency</label>
-                                                    <select id="currency" name="currency" class="form-select" @if($hasWallet) disabled aria-disabled="true" @endif required>
+                                                    <label for="currency" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Receiving Currency</label>
+                                                    <select id="currency" name="currency" class="form-select form-select-lg" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15); font-size: 14px;" @if($hasWallet) disabled aria-disabled="true" @endif required>
                                                         <option value="">Choose currency</option>
-                                                        {{-- Order exactly: ETH, BTC, USDT, USDC --}}
-                                                        <option value="ETH" {{ $selectedCurrency == 'ETH' ? 'selected' : '' }}>ETH</option>
-                                                        <option value="BTC" {{ $selectedCurrency == 'BTC' ? 'selected' : '' }}>BTC</option>
-                                                        <option value="USDT" {{ $selectedCurrency == 'USDT' ? 'selected' : '' }}>USDT</option>
-                                                        <option value="USDC" {{ $selectedCurrency == 'USDC' ? 'selected' : '' }}>USDC</option>
+                                                        <option value="ETH" {{ $selectedCurrency == 'ETH' ? 'selected' : '' }}>ETH (Ethereum)</option>
+                                                        <option value="BTC" {{ $selectedCurrency == 'BTC' ? 'selected' : '' }}>BTC (Bitcoin)</option>
+                                                        <option value="USDT" {{ $selectedCurrency == 'USDT' ? 'selected' : '' }}>USDT (Tether)</option>
+                                                        <option value="USDC" {{ $selectedCurrency == 'USDC' ? 'selected' : '' }}>USDC (USD Coin)</option>
                                                     </select>
                                                 </div>
 
                                                 <div class="col-md-6">
-                                                    <label for="blockchain" class="form-label">Blockchain Network</label>
-                                                    <select id="blockchain" name="blockchain" class="form-select" @if($hasWallet) disabled aria-disabled="true" @endif required>
+                                                    <label for="blockchain" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Network Protocol</label>
+                                                    <select id="blockchain" name="blockchain" class="form-select form-select-lg" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15); font-size: 14px;" @if($hasWallet) disabled aria-disabled="true" @endif required>
                                                         <option value="">Choose network</option>
-                                                        {{-- Order exactly: ERC20, BTC, USDC, USDT, Aptos --}}
                                                         <option value="ERC20" {{ $selectedBlockchain == 'ERC20' ? 'selected' : '' }}>ERC20</option>
                                                         <option value="BTC" {{ $selectedBlockchain == 'BTC' ? 'selected' : '' }}>BTC</option>
                                                         <option value="USDC" {{ $selectedBlockchain == 'USDC' ? 'selected' : '' }}>USDC</option>
-                                                        <option value="USDT" {{ $selectedBlockchain == 'USDT' ? 'selected' : '' }}>USDT</option>
+                                                        <option value="USDT" {{ $selectedBlockchain == 'USDT' ? 'selected' : '' }}>USDT (TRC20 / ERC20)</option>
                                                         <option value="Aptos" {{ $selectedBlockchain == 'Aptos' ? 'selected' : '' }}>Aptos</option>
                                                     </select>
                                                 </div>
@@ -133,15 +135,16 @@
                                             <div class="mt-4 text-center">
                                                 <button
                                                     type="submit"
-                                                    class="btn-primary-line w-100 redemption-btn"
+                                                    class="btn btn-primary w-100 py-3"
+                                                    style="border-radius: 9999px; font-family: var(--font-heading); font-weight: 700; font-size: 16px;"
                                                     @if($hasWallet) disabled aria-disabled="true" @endif
                                                 >
-                                                    Save Wallet Information<span class="ms-3">&#10095;&#10095;</span>
+                                                    {{ $hasWallet ? 'Wallet Information Locked' : 'Save & Bind Wallet' }} <i class="fa fa-shield ms-2"></i>
                                                 </button>
                                             </div>
                                         </form>
 
-                                        <p class="small-text mt-3 text-center">Make sure your wallet address and network match to avoid failed redemptions.</p>
+                                        <p class="small text-muted mt-3 mb-0 text-center"><i class="fa fa-info-circle me-1"></i>Please ensure your network and address correspond correctly to guarantee successful withdrawal delivery.</p>
 
                                     </div>
                                 </div>

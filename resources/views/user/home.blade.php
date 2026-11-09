@@ -76,12 +76,12 @@
                 <!-- ***** Home About Start ***** -->
                 <div class="col-lg-5 col-md-12 col-sm-12 align-self-center mobile-bottom-fix">
                     <div class="left-heading">
-                        <h2 class="section-title">Fullâ€‘service real estate agency</h2>
+                        <h2 class="section-title">Full-service real estate agency</h2>
                     </div>
                     <div class="left-text">
                         <p class="dark">We specialize in residential and commercial properties across the U.S., offering
                             expert guidance from discovery to closing.</p>
-                        <p>Whether youâ€™re investing, relocating, or expanding your portfolio, our team provides market
+                        <p>Whether you're investing, relocating, or expanding your portfolio, our team provides market
                             insights, transparent processes, and dedicated support.</p>
                     </div>
                     <a href="{{ url('/about-us') }}" class="btn-primary-line">OUR SERVICES</a>
@@ -102,12 +102,12 @@
                                 [
                                     'icon' => 'fa-key',
                                     'title' => 'Property Management',
-                                    'desc' => 'Endâ€‘toâ€‘end management to protect your investment and maximize returns.',
+                                    'desc' => 'End-to-end management to protect your investment and maximize returns.',
                                 ],
                                 [
                                     'icon' => 'fa-line-chart',
                                     'title' => 'Investment Advisory',
-                                    'desc' => 'Market research and advisory for investors seeking longâ€‘term value.',
+                                    'desc' => 'Market research and advisory for investors seeking long-term value.',
                                 ],
                                 [
                                     'icon' => 'fa-handshake-o',
@@ -156,7 +156,7 @@
                                     'icon' => 'fa-building-o',
                                     'title' => 'Diverse portfolio',
                                     'desc' =>
-                                        'Access residential, retail, office, and mixedâ€‘use opportunities across major U.S. markets.',
+                                        'Access residential, retail, office, and mixed-use opportunities across major U.S. markets.',
                                 ],
                                 [
                                     'icon' => 'fa-check',
@@ -166,7 +166,7 @@
                                 ],
                                 [
                                     'icon' => 'fa-users',
-                                    'title' => 'Clientâ€‘first approach',
+                                    'title' => 'Client-first approach',
                                     'desc' => 'We align every recommendation with your goals, timeline, and budget.',
                                 ],
                             ];
@@ -198,23 +198,22 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="center-heading">
-                        <h2 class="section-title">Our Team</h2>
+                        <h2 class="section-title">Property Leadership</h2>
                     </div>
                 </div>
                 <div class="offset-lg-3 col-lg-6">
                     <div class="center-text">
-                        <p>Fusce placerat pretium mauris, vel sollicitudin elit lacinia vitae. Quisque sit amet nisi erat.
-                        </p>
+                        <p>Our dedicated real estate directors and property managers bring decades of expertise across global residential markets.</p>
                     </div>
                 </div>
             </div>
             <div class="row">
                 @php
                     $team = [
-                        ['img' => '1.jpg', 'name' => 'Fletch Skinner', 'role' => 'Product Strategist'],
-                        ['img' => '2.jpg', 'name' => 'Lance Bogrol', 'role' => 'Visual Designer'],
-                        ['img' => '3.jpg', 'name' => 'Valent Morose', 'role' => 'Android Developer'],
-                        ['img' => '4.jpg', 'name' => 'Giles Posture', 'role' => 'iOS Developer'],
+                        ['img' => '1.jpg', 'name' => 'Robert Faith', 'role' => 'Founder &amp; Executive Chairman'],
+                        ['img' => '2.jpg', 'name' => 'Wes Fuller', 'role' => 'Chief Investment Officer'],
+                        ['img' => '3.jpg', 'name' => 'Catherine Henderson', 'role' => 'Managing Director, Communities'],
+                        ['img' => '4.jpg', 'name' => 'David Morales', 'role' => 'Director of Residential Operations'],
                     ];
                 @endphp
                 @foreach ($team as $member)
@@ -222,21 +221,19 @@
                         <div class="team-item">
                             <div class="header">
                                 <div class="img">
-                                    <img src="assets/images/photos/team/{{ $member['img'] }}" alt="">
+                                    <img src="assets/images/photos/team/{{ $member['img'] }}" alt="{{ $member['name'] }}">
                                 </div>
                                 <div class="info">
                                     <strong>{{ $member['name'] }}</strong>
-                                    <span>{{ $member['role'] }}</span>
+                                    <span>{!! $member['role'] !!}</span>
                                 </div>
                             </div>
                             <ul class="social">
-                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
                                 <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                <li><a href="#"><i class="fa fa-github"></i></a></li>
+                                <li><a href="#"><i class="fa fa-envelope"></i></a></li>
                             </ul>
                             <div class="body">
-                                Proin arcu ligula, malesuada id tincidunt laoreet, facilisis at justo. Sed at lorem.
+                                Dedicated to upholding Greystar's highest standards of resident satisfaction, operational integrity, and sustainable growth.
                             </div>
                         </div>
                     </div>
@@ -254,26 +251,26 @@
                 <div class="row">
                     <div class="col-lg-3 col-md-6 col-sm-12">
                         <div class="count-item">
-                            <strong>126</strong>
-                            <span>Mobile App<br>Complate</span>
+                            <strong>850K+</strong>
+                            <span>Residential<br>Units Managed</span>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12">
                         <div class="count-item">
-                            <strong>98</strong>
-                            <span>Happy<br>Customer</span>
+                            <strong>1M+</strong>
+                            <span>Satisfied<br>Residents</span>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12">
                         <div class="count-item">
-                            <strong>176</strong>
-                            <span>App<br>Version</span>
+                            <strong>240+</strong>
+                            <span>Global<br>Markets</span>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12">
                         <div class="count-item">
-                            <strong>16</strong>
-                            <span>Award<br>Win</span>
+                            <strong>30+</strong>
+                            <span>Years of<br>Excellence</span>
                         </div>
                     </div>
                 </div>
@@ -289,13 +286,12 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="center-heading">
-                        <h2 class="section-title">Latest Blog Posts</h2>
+                        <h2 class="section-title">Rental Advice &amp; Guides</h2>
                     </div>
                 </div>
                 <div class="offset-lg-3 col-lg-6">
                     <div class="center-text">
-                        <p>Fusce placerat pretium mauris, vel sollicitudin elit lacinia vitae. Quisque sit amet nisi erat.
-                        </p>
+                        <p>Insights, moving checklists, and expert guidance to help you navigate renting and living in Greystar communities.</p>
                     </div>
                 </div>
             </div>
@@ -304,27 +300,27 @@
                     $blogs = [
                         [
                             'img' => '1.jpg',
-                            'date' => 'APR 09',
-                            'title' => '5 steps to becoming GDPR compliant on mobile apps',
+                            'date' => 'APR 2026',
+                            'title' => 'How to Budget for Your First Luxury Apartment Lease',
                             'desc' =>
-                                'Mauris tellus sem, ultrices varius nisl at, convallis iaculis mauris. Sed eget sem vitae purus tempus dignissim.',
-                            'url' => 'green-blog-single.html',
+                                'Explore upfront security deposits, utility estimates, and how our transparent pricing helps you plan with confidence.',
+                            'url' => url('/blogs'),
                         ],
                         [
                             'img' => '2.jpg',
-                            'date' => 'APR 09',
-                            'title' => 'Measuring app success through mobile analytics',
+                            'date' => 'MAR 2026',
+                            'title' => '5 Essential Questions to Ask on an In-Person Apartment Tour',
                             'desc' =>
-                                'Cras imperdiet faucibus sem, a dignissim urna feugiat sed. Interdum et malesuada fames ac ante ipsum primis.',
-                            'url' => 'green-blog-single.html',
+                                'Make the most of your community walk-through: pet policies, parking structures, noise buffering, and amenities.',
+                            'url' => url('/blogs'),
                         ],
                         [
                             'img' => '3.jpg',
-                            'date' => 'APR 09',
-                            'title' => 'How accessibility will influence your app dev',
+                            'date' => 'FEB 2026',
+                            'title' => 'Rental Application Red Flags: How to Avoid Scams',
                             'desc' =>
-                                'Quisque euismod nec lacus sit amet maximus. Ut convallis sagittis lorem auctor malesuada. Morbi auctor.',
-                            'url' => 'green-blog-single.html',
+                                'Protect your personal information by verifying property management credentials and working only with trusted agencies.',
+                            'url' => url('/blogs'),
                         ],
                     ];
                 @endphp
@@ -332,7 +328,7 @@
                     <div class="col-lg-4 col-md-6 col-sm-12">
                         <div class="blog-post-thumb">
                             <div class="img">
-                                <img src="assets/images/photos/blog/{{ $blog['img'] }}" alt="">
+                                <img src="assets/images/photos/blog/{{ $blog['img'] }}" alt="{{ $blog['title'] }}">
                             </div>
                             <div class="post-content">
                                 <div class="date">{{ $blog['date'] }}</div>
@@ -342,7 +338,7 @@
                                 <div class="text">
                                     {{ $blog['desc'] }}
                                 </div>
-                                <a href="{{ $blog['url'] }}" class="btn-primary-line">Read More</a>
+                                <a href="{{ $blog['url'] }}" class="btn-primary-line">Read Guide</a>
                             </div>
                         </div>
                     </div>

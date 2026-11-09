@@ -93,45 +93,45 @@
                                                     <label for="feedback-{{ $data['order']->id }}" class="form-label mb-1">Comment Good Review</label>
                                                     <select id="feedback-{{ $data['order']->id }}" name="feedback" class="form-select feedback-select-lg">
                                                         <option value="The architecture here is absolutely breathtaking, Modern elegance meets timeless charm.">The architecture here is absolutely breathtaking, Modern elegance meets timeless charm.</option>
-                                                        <option value="Every corner of this hotel feels like it belongs on a postcard.">Every corner of this hotel feels like it belongs on a postcard.</option>
-                                                        <option value="The buildingâ€™s design is a perfect blend of innovation and tradition.">The buildingâ€™s design is a perfect blend of innovation and tradition.</option>
-                                                        <option value="Canâ€™t get over how stunning the lobby looks, pure luxury from the first step in.">Canâ€™t get over how stunning the lobby looks, pure luxury from the first step in.</option>
-                                                        <option value="This place defines what comfort and class should feel like.">This place defines what comfort and class should feel like.</option>
-                                                        <option value="Every detail in the room is thoughtfully placed, true hospitality!">Every detail in the room is thoughtfully placed, true hospitality!</option>
+                                                        <option value="Every corner of this property feels like it belongs on a postcard.">Every corner of this property feels like it belongs on a postcard.</option>
+                                                        <option value="The building's design is a perfect blend of innovation and tradition.">The building's design is a perfect blend of innovation and tradition.</option>
+                                                        <option value="Can't get over how stunning the lobby looks, pure luxury from the first step in.">Can't get over how stunning the lobby looks, pure luxury from the first step in.</option>
+                                                        <option value="This community defines what comfort and class should feel like.">This community defines what comfort and class should feel like.</option>
+                                                        <option value="Every detail in the apartment is thoughtfully placed, true excellence!">Every detail in the apartment is thoughtfully placed, true excellence!</option>
                                                         <option value="The exterior alone deserves a standing ovation, what a striking structure.">The exterior alone deserves a standing ovation, what a striking structure.</option>
-                                                        <option value="This hotel really knows how to make you feel like royalty.">This hotel really knows how to make you feel like royalty.</option>
-                                                        <option value="Sleek, stylish, and so Instagrammable, loved every bit of it.">Sleek, stylish, and so Instagrammable, loved every bit of it.</option>
-                                                        <option value="A masterclass in modern architecture, canâ€™t stop staring!">A masterclass in modern architecture, canâ€™t stop staring!</option>
+                                                        <option value="This residence really knows how to make you feel right at home.">This residence really knows how to make you feel right at home.</option>
+                                                        <option value="Sleek, stylish, and so vibrant, loved every bit of it.">Sleek, stylish, and so vibrant, loved every bit of it.</option>
+                                                        <option value="A masterclass in modern residential architecture, can't stop staring!">A masterclass in modern residential architecture, can't stop staring!</option>
                                                         <option value="The views from the top floor? Absolutely worth every penny.">The views from the top floor? Absolutely worth every penny.</option>
                                                         <option value="Everything here screams excellence, interior, service, and vibe.">Everything here screams excellence, interior, service, and vibe.</option>
                                                         <option value="They really paid attention to aesthetic and comfort equally.">They really paid attention to aesthetic and comfort equally.</option>
-                                                        <option value="From the chandelier to the ceiling, this place is a dream.">From the chandelier to the ceiling, this place is a dream.</option>
-                                                        <option value="An ideal mix of luxury, comfort, and world-class service.">An ideal mix of luxury, comfort, and world-class service.</option>
-                                                        <option value="This buildingâ€™s design could easily be featured in an art museum.">This buildingâ€™s design could easily be featured in an art museum.</option>
-                                                        <option value="I felt like I walked into a movie set, too gorgeous to be real.">I felt like I walked into a movie set, too gorgeous to be real.</option>
-                                                        <option value="This is what five-star should always look and feel like.">This is what five-star should always look and feel like.</option>
+                                                        <option value="From the finishes to the high ceilings, this place is a dream.">From the finishes to the high ceilings, this place is a dream.</option>
+                                                        <option value="An ideal mix of luxury, comfort, and world-class community amenities.">An ideal mix of luxury, comfort, and world-class community amenities.</option>
+                                                        <option value="This building's design could easily be featured in an architectural magazine.">This building's design could easily be featured in an architectural magazine.</option>
+                                                        <option value="I felt like I walked into a showcase home, too gorgeous to be real.">I felt like I walked into a showcase home, too gorgeous to be real.</option>
+                                                        <option value="This is what luxury living should always look and feel like.">This is what luxury living should always look and feel like.</option>
                                                         <option value="The atmosphere here is peaceful, yet rich with character.">The atmosphere here is peaceful, yet rich with character.</option>
-                                                        <option value="Exceptional design and flawless service,highly recommend!">Exceptional design and flawless service,highly recommend!</option>
-                                                        <option value="Each floor tells a story through its decor,absolutely loved it.">Each floor tells a story through its decor,absolutely loved it.</option>
-                                                        <option value="Iâ€™d live here if they let me, yes, itâ€™s that good.">Iâ€™d live here if they let me, yes, itâ€™s that good.</option>
+                                                        <option value="Exceptional design and flawless amenities, highly recommend!">Exceptional design and flawless amenities, highly recommend!</option>
+                                                        <option value="Each floor tells a story through its decor, absolutely loved it.">Each floor tells a story through its decor, absolutely loved it.</option>
+                                                        <option value="I'd live here if they let me, yes, it's that good.">I'd live here if they let me, yes, it's that good.</option>
                                                         <option value="Everything is picture-perfect, down to the hallway lighting.">Everything is picture-perfect, down to the hallway lighting.</option>
                                                         <option value="An unforgettable experience in a beautifully built space.">An unforgettable experience in a beautifully built space.</option>
                                                         <option value="The attention to detail makes this place truly special.">The attention to detail makes this place truly special.</option>
                                                         <option value="A gem in the heart of the city, what a beautiful structure.">A gem in the heart of the city, what a beautiful structure.</option>
-                                                        <option value="So much more than a building, itâ€™s an experience.">So much more than a building, itâ€™s an experience.</option>
+                                                        <option value="So much more than a building, it's an experience.">So much more than a building, it's an experience.</option>
                                                         <option value="The perfect stay for those who appreciate luxury with taste.">The perfect stay for those who appreciate luxury with taste.</option>
                                                         <option value="The mix of textures, tones, and materials is interior goals.">The mix of textures, tones, and materials is interior goals.</option>
                                                         <option value="Loved the cozy ambiance and top-tier design elements.">Loved the cozy ambiance and top-tier design elements.</option>
-                                                        <option value="Felt like I was living in a magazine spread, so chic!">Felt like I was living in a magazine spread, so chic!</option>
+                                                        <option value="Felt like I was living in an architectural spread, so chic!">Felt like I was living in an architectural spread, so chic!</option>
                                                         <option value="Stylish, sleek, and surprisingly warm for a modern build.">Stylish, sleek, and surprisingly warm for a modern build.</option>
                                                         <option value="This place deserves awards for both looks and hospitality.">This place deserves awards for both looks and hospitality.</option>
-                                                        <option value="The rooftop view adds a whole new level of wow.">The rooftop view adds a whole new level of wow.</option>
+                                                        <option value="The rooftop deck adds a whole new level of wow.">The rooftop deck adds a whole new level of wow.</option>
                                                         <option value="Even the elevator ride felt luxurious, attention to detail!">Even the elevator ride felt luxurious, attention to detail!</option>
                                                         <option value="A perfect blend of art, architecture, and comfort.">A perfect blend of art, architecture, and comfort.</option>
-                                                        <option value="I came for the night and stayed for the vibes.">I came for the night and stayed for the vibes.</option>
+                                                        <option value="I came for the tour and stayed for the vibes.">I came for the tour and stayed for the vibes.</option>
                                                         <option value="The building lights up beautifully at night, what a sight!">The building lights up beautifully at night, what a sight!</option>
-                                                        <option value="Iâ€™d book this again just for the lobby vibes alone.">Iâ€™d book this again just for the lobby vibes alone.</option>
-                                                        <option value="One of the most beautifully designed placesÂ Iâ€™veÂ everÂ been.">One of the most beautifully designed placesÂ Iâ€™veÂ everÂ been.</option>
+                                                        <option value="I'd lease here again just for the lounge vibes alone.">I'd lease here just for the lounge vibes alone.</option>
+                                                        <option value="One of the most beautifully designed communities I've ever seen.">One of the most beautifully designed communities I've ever seen.</option>
                                                     </select>
                                                 </div>
                                             </div>

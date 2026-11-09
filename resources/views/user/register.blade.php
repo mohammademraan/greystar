@@ -7,7 +7,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <!-- Page Styles -->
     <link rel="stylesheet" href="{{ asset('css/register-style.css') }}">
 </head>
@@ -24,7 +24,7 @@
     <!-- Auth Card -->
     <main class="auth-wrapper">
         <section class="auth-card" role="dialog" aria-labelledby="register-title" aria-describedby="register-subtitle">
-            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" class="logo" style="filter: brightness(0) invert(1)">
+            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" class="logo">
             <header class="login-header">
                 <h1 id="register-title">Create your account</h1>
                 <p id="register-subtitle">Join Greystar to get started</p>

@@ -1,254 +1,110 @@
 @extends('user.layout.master')
-@section('title', 'Blogs - Greystar')
+@section('title', 'Advice & Articles - Greystar')
 @section('content')
-    <div class="page_header_default style_one">
-        <div class="parallax_cover">
-            <div class="simpleParallax"><img src="assets/images/page-header-default.jpg" alt="bg_image" class="cover-parallax">
-            </div>
-        </div>
-        <div class="page_header_content">
-            <div class="auto-container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="banner_title_inner">
-                            <div class="title_page">
-                                Greystar Insights
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="breadcrumbs creote">
-                            <ul class="breadcrumb m-auto">
-                                <li><a href="index-2.html">Home</a></li>
-                                <li class="active">Greystar Insights</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!----header----->
-    <!----page-CONTENT----->
-    <div id="content" class="site-content ">
-        <section class="blog_post_section two_column  style_three">
-            <!--===============spacing==============-->
-            <div class="pd_top_90"></div>
-            <!--===============spacing==============-->
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="grid_show_case grid_layout clearfix">
-                            <div class="news_box style_two grid_box _card has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-9.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Market Trends</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">September 10, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Greystar Launches New Luxury Residences</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-1.png" height="60" width="60"
-                                            class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Olivia Grant </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-8.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Community</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">September 5, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Sustainable Living: Greystar’s Green Initiatives</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-2.png" height="60" width="60"
-                                            class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Daniel Lee</h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-7.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Investment</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 28, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Maximizing ROI in Commercial Real Estate</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-2.png" height="60" width="60"
-                                            class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Daniel Lee </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-6.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Property Management</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 20, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">How Greystar Enhances Tenant Experience</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-1.png" height="60"
-                                            width="60" class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Olivia Grant </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-5.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Development</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 15, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Upcoming Greystar Projects to Watch</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-1.png" height="60"
-                                            width="60" class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Olivia Grant </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-4.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Market Insights</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 10, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">2025 Real Estate Market Outlook</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-2.png" height="60"
-                                            width="60" class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Daniel Lee </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-3.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Residential</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 5, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Tips for First-Time Home Buyers</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-1.png" height="60"
-                                            width="60" class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Olivia Grant </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="news_box style_two grid_box _card  has_images">
-                                <div class="content_box">
-                                    <div class="overlay"> </div>
-                                    <img src="assets/images/blog/blog-image-11.jpg" class="img-fluid" alt="img">
-                                    <div class="category">
-                                        <a href="#" class="categories"><i class="icon-folder"></i>Community</a>
-                                    </div>
-                                    <div class="content_mid">
-                                        <span class="date_in_number">August 1, 2025</span>
-                                        <h2 class="title"><a href="blog-single.html" rel="bookmark">Celebrating Community: Greystar’s Local Events</a></h2>
-                                    </div>
-                                    <div class="auhtour_box">
-                                        <img alt="img" src="assets/images/auth-2.png" height="60"
-                                            width="60" class="img-fluid">
-                                        <div class="contnet_a">
-                                            <p>POSTED BY</p>
-                                            <h4> Daniel Lee </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--===============spacing==============-->
-            <div class="pd_top_70"></div>
-            <!--===============spacing==============-->
 
-        </section>
-        <!---newsteller--->
-        <section class="newsteller style_one bg_dark_1">
-            <!--===============spacing==============-->
-            <div class="pd_top_40"></div>
-            <!--===============spacing==============-->
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="content">
-                            <h2>Subscribe for Updates</h2>
-                            <p>Stay informed about the latest property news, trends, and opportunities from Greystar.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="item_scubscribe">
-                            <div class="input_group">
-                                <form class="mc4wp-form" method="post" data-name="Subscibe">
-                                    <div class="mc4wp-form-fields">
-                                        <input type="email" name="EMAIL" placeholder="Your email address"
-                                            required="">
-                                        <input type="submit" value="Sign up">
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ==========================================================================
+         Page Header Banner
+         ========================================================================== -->
+    <div class="gs-page-header" style="background: linear-gradient(rgba(10, 34, 69, 0.8), rgba(10, 34, 69, 0.8)), url('{{ asset('Apartments & Homes for Rent _ Greystar/imgi_34_greystar-hero-2026-09.avif') }}') center/cover no-repeat; padding: 72px 0 60px; color: #FFFFFF; text-align: center;">
+        <div class="gs-container">
+            <span class="section-kicker" style="color: var(--color-accent); font-weight: 600;">Insights &amp; Guides</span>
+            <h1 style="color: #FFFFFF; margin-bottom: 12px; font-size: 40px;">Advice on Moving, Renting, and More</h1>
+            <p style="color: rgba(255, 255, 255, 0.9); font-size: 18px; max-width: 650px; margin: 0 auto;">Helping you find clarity in the chaos with expert rental tips, market insights, and neighborhood guides.</p>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         Blog Content Grid
+         ========================================================================== -->
+    <div class="gs-container gs-section">
+        <!-- Categories Filter -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center;">
+            <span class="btn-outline-gs" style="background: var(--color-ink); color: #fff; border-color: var(--color-ink);">All Articles</span>
+            <span class="btn-outline-gs">Renting Advice</span>
+            <span class="btn-outline-gs">Moving Guides</span>
+            <span class="btn-outline-gs">Scam Prevention</span>
+            <span class="btn-outline-gs">Community Life</span>
+        </div>
+
+        <div class="gs-advice-grid" style="grid-template-columns: repeat(3, 1fr); gap: 32px;">
+            <!-- Article 1 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_30_greystar-moving-new-house-keys.avif') }}" alt="Hands holding house keys" loading="lazy">
                 </div>
-            </div>
-            <!--===============spacing==============-->
-            <div class="pd_bottom_40"></div>
-            <!--===============spacing==============-->
-        </section>
-        <!---newsteller end--->
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Renting Advice &bull; 4 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">When to start looking for your next apartment</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Timing is everything when apartment hunting. The right moment can unlock better leasing options and substantial rent savings.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_31_greystar-shopping-grandfather-child.avif') }}" alt="Grandfather and child using laptop" loading="lazy">
+                </div>
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Touring Tips &bull; 5 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">How to schedule an apartment tour like a pro</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Touring apartments is essential to getting a real feel for the community, evaluating amenities, and deciding if it fits your lifestyle.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_32_greystar-shopping-laptop-searching.avif') }}" alt="Person working on laptop" loading="lazy">
+                </div>
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Safety &amp; Protection &bull; 6 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">Avoiding rental scams: Essential renter rules</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Don't let rental scams turn your apartment search into a costly nightmare. Learn the warning signs and verified booking methods.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_6_greystar-living-mom-baby-yoga.avif') }}" alt="Wellness living" loading="lazy">
+                </div>
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Wellness &bull; 3 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">Creating spaces where families can grow</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Here at Greystar, we create vibrant living spaces and provide high quality customer service so you can focus on what matters most.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_7_greystar-community-living-man-coffee.avif') }}" alt="Resident enjoying coffee" loading="lazy">
+                </div>
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Transparency &bull; 4 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">Total monthly leasing prices: What is included?</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Understand the components of your monthly rent, including mandatory utilities and amenity access with no hidden surprises.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="gs-city-card" style="border-radius: var(--radius-card); overflow: hidden;">
+                <div class="gs-city-media" style="height: 220px;">
+                    <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_9_greystar-moving-couple-plant-boxes.avif') }}" alt="Moving day couple" loading="lazy">
+                </div>
+                <div class="gs-city-body">
+                    <span class="section-kicker" style="font-size: 12px; margin-bottom: 4px;">Moving Day &bull; 5 min read</span>
+                    <h3 class="gs-advice-title" style="font-size: 20px; line-height: 26px;">The ultimate stress-free moving checklist</h3>
+                    <p class="gs-advice-desc" style="margin-bottom: 16px;">Step-by-step guidance on packing, changing addresses, reserving freight elevators, and settling into your new apartment.</p>
+                    <a href="{{ url('/contact-us') }}" style="font-weight: 600; color: var(--color-primary);">Read Guide &rarr;</a>
+                </div>
+            </article>
+        </div>
     </div>
-    </div>
+
 @endsection

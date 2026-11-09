@@ -75,7 +75,7 @@ Route::view('/contact-us', 'user.contact-us')->name('contact');
 Route::view('/blogs', 'user.blogs')->name('blogs');
 Route::view('/dashboard', 'user.home')->name('dashboard')->middleware('auth');
 // Route::view('support', 'user.support')->name('support')->middleware('auth');
-Route::view('user-login', 'user.signin')->name('user.login');
+Route::view('user-login', 'user.signin')->name('user.login')->middleware('redirect.auth');
 Route::view('user-register', 'user.register')->middleware('redirect.auth');
 Route::post('user-registeration', [ProfileController::class, 'userRegisteration'])->name('user-registeration');
 Route::get('profile', [ProfileController::class, 'index'])->name('profile')->middleware('auth');

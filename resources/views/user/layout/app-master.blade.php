@@ -15,12 +15,17 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}" />
 
+    <!-- Google Fonts: Manrope (Headings) & Newsreader (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
     <!-- Bootstrap & Plugins CSS -->
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ asset('assets/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css">
 
-    <!-- Custom CSS -->
-    <link href="{{ asset('assets/css/green.css') }}" rel="stylesheet" type="text/css">
+    <!-- Greystar Design System -->
+    <link href="{{ asset('css/greystar-design-system.css') }}" rel="stylesheet" type="text/css">
 
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -130,9 +135,9 @@
                 <div class="col-lg-3 col-md-4 col-sm-12">
                     <div class="address">
                         <p class="mb-1"><strong>Contact</strong></p>
-                        <p class="mb-1">455 West Orchard Street<br>Kings Mountain, NC 28086</p>
-                        <p class="mb-1">Phone: (272) 211-7370</p>
-                        <p><a href="mailto:support@brookfieldproperties.com">support@brookfieldproperties.com</a></p>
+                        <p class="mb-1">250 Vesey Street, 15th Floor<br>New York, NY 10281, USA</p>
+                        <p class="mb-1">Phone: +1 212-417-7000</p>
+                        <p><a href="mailto:contact@greystar.com">contact@greystar.com</a></p>
 
                         <ul class="social">
                             <li><a href="#"><i class="fa fa-facebook-square"></i></a></li>
@@ -147,7 +152,7 @@
 
             <div class="row mt-3">
                 <div class="col-lg-12">
-                    <p class="copyright"> 2025 Greystar. All Rights Reserved.</p>
+                    <p class="copyright">&copy; 2026 Greystar Worldwide, LLC. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
@@ -170,135 +175,139 @@
     @include('user.layout.chat')
     <style>
         body {
-        background-color: #f7f9fc; /* soft offâ€‘white */
-    }
-
-    /* Optional: keep cards/panels readable on the new background */
-    .card,
-    .blog-post-thumb,
-    .team-item,
-    .count-item,
-    .home-services-item,
-    .blog-post-thumb .post-content {
-        background-color: #ffffff;
-    }
-    /* ===== Header/Nav Global Styles ===== */
-
-    /* Base: modern nav spacing and hover underline */
-    .header-area .nav > li { margin-left: 14px; }
-    .header-area .nav > li > a {
-        position: relative;
-        transition: color .2s ease, opacity .2s ease;
-    }
-    .header-area .nav > li > a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -8px;
-        height: 2px;
-        width: 0;
-        background: currentColor;
-        transition: width .2s ease;
-    }
-    .header-area .nav > li > a:hover::after { width: 100%; }
-
-    /* Contact button: base (ensure perfect vertical + horizontal centering) */
-    .header-area .nav > li > a.btn-nav-line {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1.2;
-        padding: 8px 16px;
-        border-radius: 24px;
-        border: 2px solid rgba(255,255,255,0.8);
-        vertical-align: middle;
-        text-align: center;
-    }
-
-    /* Menu trigger (mobile) */
-    .header-area .menu-trigger {
-        border-radius: 24px;
-        padding: 6px 12px;
-    }
-
-    /* ===== Layout spacing to avoid header overlap on larger screens ===== */
-    @media (min-width: 992px) {
-        /* Only add top padding for pages without hero header */
-        body:not(.home-body) {
-            padding-top: 86px; /* Adjust if your header is taller/shorter */
+            background-color: var(--color-bg);
+            color: var(--color-ink-2);
+            font-family: var(--font-body);
         }
-    }
 
-    /* ===== Non-Home Pages (no colorful hero) =====
-       Apply when body does NOT have .home-body
-    */
-    body:not(.home-body) .header-area {
-        background: #ffffff;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-    }
-    body:not(.home-body) .header-area .nav > li > a:not(.btn-nav-line) {
-        color: #222 !important;
-    }
-    body:not(.home-body) .header-area .logo .light-logo { display: none !important; }
-    body:not(.home-body) .header-area .logo .dark-logo { display: inline-block !important; }
+        h1, h2, h3, h4, h5, h6, .section-title {
+            font-family: var(--font-heading) !important;
+            color: var(--color-ink) !important;
+        }
 
-    /* Contact button on non-home: solid theme button */
-    body:not(.home-body) .header-area .nav > li > a.btn-nav-line {
-        background: #28a745;
-        border-color: #28a745;
-        color: #fff !important;
-    }
-    body:not(.home-body) .header-area .nav > li > a.btn-nav-line:hover {
-        background: #218838;
-        border-color: #218838;
-        color: #fff !important;
-        box-shadow: 0 2px 8px rgba(40,167,69,0.15);
-    }
+        /* Card and surface styling */
+        .card,
+        .blog-post-thumb,
+        .team-item,
+        .count-item,
+        .home-services-item,
+        .welcome-apps .app-item,
+        .blog-post-thumb .post-content {
+            background-color: #ffffff !important;
+            border-radius: var(--radius-card) !important;
+            box-shadow: var(--shadow-card) !important;
+            border: 1px solid var(--color-surface);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
 
-    /* ===== Home-like Pages (with colorful hero) =====
-       Apply when body HAS .home-body
-    */
-    body.home-body .header-area:not(.header-sticky) .nav > li > a {
-        color: #fff !important;
-    }
-    body.home-body .header-area:not(.header-sticky) .logo .light-logo { display: inline-block !important; }
-    body.home-body .header-area:not(.header-sticky) .logo .dark-logo { display: none !important; }
+        .home-services-item:hover,
+        .welcome-apps .app-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-raise) !important;
+        }
 
-    /* Contact button on home: white outline; hover to theme */
-    body.home-body .header-area:not(.header-sticky) .nav > li > a.btn-nav-line {
-        color: #fff !important;
-        border: 2px solid #fff;
-        background: transparent;
-    }
-    body.home-body .header-area:not(.header-sticky) .nav > li > a.btn-nav-line:hover {
-        background: #28a745;
-        color: #fff !important;
-        border-color: #28a745;
-        box-shadow: 0 2px 8px rgba(40,167,69,0.15);
-    }
+        /* Buttons */
+        .btn-primary-line,
+        .btn-white-line,
+        .theme-btn {
+            background: linear-gradient(to right, #0077D4 0%, #0077D4 50%, #00477F 100%) !important;
+            color: #FFFFFF !important;
+            border-radius: var(--radius-btn) !important;
+            border: none !important;
+            font-family: var(--font-body) !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            padding: 10px 24px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none !important;
+            transition: filter 0.2s ease;
+        }
 
-    /* Scrolled state on home page: solid header, dark text (matches non-home pages) */
-    body.home-body .header-area.header-sticky .nav > li > a:not(.btn-nav-line) {
-        color: #222 !important;
-    }
-    body.home-body .header-area.header-sticky .nav > li > a.btn-nav-line {
-        background: #28a745;
-        border-color: #28a745;
-        color: #fff !important;
-    }
-    body.home-body .header-area.header-sticky .nav > li > a.btn-nav-line:hover {
-        background: #218838;
-        border-color: #218838;
-        color: #fff !important;
-    }
+        .btn-primary-line:hover,
+        .btn-white-line:hover,
+        .theme-btn:hover {
+            filter: brightness(0.92);
+        }
 
-    .parallax .count-item {
-    background: transparent !important;
-}
-.parallax .count-item strong {
-    background: transparent !important;
-}
-</style>
+        /* Footer styling */
+        footer {
+            background-color: var(--color-footer) !important;
+            color: #FFFFFF !important;
+            padding-top: 60px;
+            padding-bottom: 30px;
+        }
+
+        footer h5 {
+            color: #FFFFFF !important;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        footer .footer-nav li a,
+        footer .text,
+        footer .address p,
+        footer .address a {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-family: var(--font-body);
+            font-size: 14px;
+        }
+
+        footer .footer-nav li a:hover,
+        footer .address a:hover {
+            color: #FFFFFF !important;
+            text-decoration: underline;
+        }
+
+        footer .copyright {
+            color: rgba(255, 255, 255, 0.6) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        /* ===== Header/Nav Styles ===== */
+        .header-area {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(206, 211, 218, 0.4);
+            box-shadow: 0 4px 20px rgba(10, 34, 69, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .header-area .nav > li { margin-left: 14px; }
+        .header-area .nav > li > a {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-ink) !important;
+            transition: color .2s ease;
+        }
+
+        .header-area .nav > li > a:hover {
+            color: var(--color-primary) !important;
+        }
+
+        .header-area .nav > li > a.btn-nav-line {
+            background: linear-gradient(to right, #0077D4 0%, #0077D4 50%, #00477F 100%) !important;
+            border: none !important;
+            color: #FFFFFF !important;
+            border-radius: var(--radius-pill) !important;
+            padding: 8px 20px !important;
+        }
+
+        .header-area .logo .light-logo { display: none !important; }
+        .header-area .logo .dark-logo { display: inline-block !important; }
+
+        @media (min-width: 992px) {
+            body:not(.home-body) {
+                padding-top: 86px;
+            }
+        }
+    </style>
 
 </body>
 

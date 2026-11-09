@@ -23,36 +23,53 @@
 
     <div class="page-bottom pbottom-70">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="history-section table-responsive">
-                        <h2 class="h4 mb-3">Recent Withdraws - {{ Auth::user()->name }}</h2>
-                        <table class="table table-striped align-middle">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Date</th>
-                                    <th>Amount (VIEWS)</th>
-                                    <th>Wallet Address</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($redemptionHistory as $index => $redemption)
-                                    <tr>
-                                        <td>{{ $index + 1 }}</td>
-                                        <td>{{ $redemption->created_at->format('Y-m-d') }}</td>
-                                        <td>{{ number_format($redemption->amount, 2) }}</td>
-                                        <td>{{ $redemption->vallet_address }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="4">No redemption history found.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                        <div class="mt-3">
-                            <a href="{{ url('/redemption') }}" class="btn btn-primary">Redemption</a>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow-sm border-0" style="border-radius: 24px; background: #ffffff; border: 1px solid rgba(10, 34, 69, 0.08); overflow: hidden;">
+                        <div class="card-body p-4 p-md-5">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 pb-3 border-bottom">
+                                <div>
+                                    <h2 class="h4 mb-1" style="font-family: var(--font-heading); font-weight: 800; color: #0A2245;">Redemption History</h2>
+                                    <small class="text-muted">Account: {{ Auth::user()->name }}</small>
+                                </div>
+                                <a href="{{ url('/redemption') }}" class="btn btn-primary" style="border-radius: 9999px; font-weight: 700; padding: 10px 24px;">
+                                    <i class="fa fa-arrow-down me-1"></i> New Redemption
+                                </a>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead style="background: #F8FAFC;">
+                                        <tr>
+                                            <th class="py-3 px-4" style="font-family: var(--font-heading); color: #0A2245; font-size: 13px; text-transform: uppercase;">#</th>
+                                            <th class="py-3 px-4" style="font-family: var(--font-heading); color: #0A2245; font-size: 13px; text-transform: uppercase;">Date</th>
+                                            <th class="py-3 px-4" style="font-family: var(--font-heading); color: #0A2245; font-size: 13px; text-transform: uppercase;">Amount</th>
+                                            <th class="py-3 px-4 text-end" style="font-family: var(--font-heading); color: #0A2245; font-size: 13px; text-transform: uppercase;">Destination Wallet</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($redemptionHistory as $index => $redemption)
+                                            <tr>
+                                                <td class="py-3 px-4 text-muted">{{ $index + 1 }}</td>
+                                                <td class="py-3 px-4 fw-semibold" style="color: #0A2245;">{{ $redemption->created_at->format('Y-m-d H:i') }}</td>
+                                                <td class="py-3 px-4 fw-bold" style="color: #0077D4; font-size: 16px;">${{ number_format($redemption->amount, 2) }}</td>
+                                                <td class="py-3 px-4 text-end font-monospace small text-muted">
+                                                    <span class="badge" style="background: #F1F5F9; color: #0A2245; font-family: monospace; font-size: 12px; padding: 6px 10px;">
+                                                        {{ $redemption->vallet_address }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="4" class="text-center py-5 text-muted">
+                                                    <i class="fa fa-receipt fa-3x mb-3 text-muted d-block opacity-50"></i>
+                                                    No redemption history found.
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

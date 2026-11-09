@@ -1,175 +1,127 @@
+/* Greystar Submit Order Styles */
 
-.header h1 {
-    margin: 0;
-    font-size: 24px;
+.submit-order-bg {
+    background-color: #F8FAFC;
+    min-height: calc(100vh - 180px);
 }
 
-/* Container Styles */
-.container {
-    padding: 20px;
+/* Card Styling */
+.order-card {
+    background-color: #ffffff !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(10, 34, 69, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(10, 34, 69, 0.06) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Card Styles */
-.card {
-    background-color: #272727;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    margin-bottom: 20px;
+.order-card:hover {
+    box-shadow: 0 16px 40px rgba(10, 34, 69, 0.1) !important;
 }
 
-.card h2 {
-    margin: 0 0 10px;
-    font-size: 24px;
-    color: #fff;
+.order-card h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+    color: var(--color-ink, #0A2245) !important;
+    font-weight: 800;
 }
 
-/* Card Content: Two Column Layout */
-.card-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-/* Card Column: Left - Main Image */
-.card-column {
-    width: 50%;
-    border-radius: 10px;
-}
-.main-image {
+/* Order Image */
+.order-img-xl {
+    max-height: 220px;
     width: 100%;
-    height: 250px;
-    border-radius: 10px;
+    object-fit: cover;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(10, 34, 69, 0.08);
 }
 
-/* Card Column: Right - Price, Profit, Total */
-.details-column {
-    width: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-}
-
-.detail-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.detail-text h3 {
-    font-size: 18px;
-    color: #d8968d;
-    margin: 0;
-}
-
-.detail-text p {
-    margin: 0;
-    font-size: 16px;
-    color: #fff;
-}
-
-/* Rating Section */
-.rating-section {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Space between the title and stars */
-}
-
-.rating-section h3 {
-    margin: 0;
-    font-size: 22px;
-    color: #fff;
-}
-
-.rating {
-    margin-left: 40px;
+/* Order Stat Icons */
+.order-icon {
     display: inline-flex;
-    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #F1F5F9;
 }
 
-.rating input[type="radio"] {
+.order-icon.text-success {
+    background: #F0FDF4;
+    color: #15803D !important;
+}
+
+.order-icon.text-warning {
+    background: #FFFBEB;
+    color: #B45309 !important;
+}
+
+.order-icon.text-info {
+    background: #EFF6FF;
+    color: #0077D4 !important;
+}
+
+/* Rating Stars */
+.rating-modern {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 4px;
+}
+
+.rating-modern input[type="radio"] {
     display: none;
 }
 
-.rating label.star {
-    font-size: 30px;
-    color: #d8968d;
+.rating-modern label.star {
+    font-size: 28px;
+    color: #CBD5E1;
     cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.rating input[type="radio"]:checked ~ label.star,
-.rating label.star:hover,
-.rating label.star:hover ~ label.star {
-    color: #fff;
+.rating-modern label.star:hover,
+.rating-modern label.star:hover ~ label.star,
+.rating-modern input[type="radio"]:checked ~ label.star {
+    color: #F0B323;
 }
 
-/* Feedback Section */
-.feedback-section {
-    margin-top: 20px;
-    margin-bottom: 20px;
+.rating-modern label.star:hover {
+    transform: scale(1.15);
 }
 
-.feedback-section h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #fff;
+/* Feedback Select */
+.feedback-select-lg {
+    border-radius: 12px !important;
+    border: 1px solid rgba(10, 34, 69, 0.15) !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: #0A2245 !important;
+    background-color: #F8FAFC !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#feedback {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #333;
-    background-color: #272727;
-    color: #fff;
-}
-.overpriced-amount {
-    color: red;
+.feedback-select-lg:focus {
+    border-color: #0077D4 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(0, 119, 212, 0.2) !important;
+    outline: none !important;
 }
 
-/* Submit Section */
-.submit-section {
-    display: flex;
-    justify-content: center;
-    width: 100%; /* Ensure full width */
-    padding: 0; /* Remove unnecessary padding for this element */
-    box-sizing: border-box; /* Include padding and border in width */
+/* Submit Button */
+.btn-primary.btn-lg {
+    background: linear-gradient(135deg, #0077D4 0%, #005699 100%) !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: #ffffff !important;
+    padding: 14px 36px !important;
+    box-shadow: 0 6px 20px rgba(0, 119, 212, 0.3) !important;
+    transition: all 0.25s ease !important;
 }
 
-/* Ensure the form is full width */
-.submit-section form {
-    width: 100%; /* Make the form take full width */
-    display: flex;
-    justify-content: center;
-}
-
-.submit-btn {
-    background-color: #272727;
-    box-shadow: 0 0 10px #d8968d;
-    color: #fff;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 22px;
-    font-weight: bold;
-    width: 90%; /* Full width */
-    max-width: 400px; /* Limit width for larger screens */
-    text-align: center;
-}
-
-.submit-btn:hover {
-    background-color: #d8968d;
-}
-
-/* Footer Styles */
-.footer {
-    background-color: #272727;
-    color: #fff;
-    padding: 20px 0;
-    text-align: center;
-    position: relative;
-    margin-top: 20px;
+.btn-primary.btn-lg:hover {
+    background: linear-gradient(135deg, #005699 0%, #003e70 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(0, 119, 212, 0.45) !important;
+    color: #ffffff !important;
 }

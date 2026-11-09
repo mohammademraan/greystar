@@ -26,51 +26,70 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     @if (session('pass_status'))
-                        <div class="alert alert-info">{{ session('pass_status') }}</div>
+                        <div class="alert alert-info" style="border-radius: 12px;">{{ session('pass_status') }}</div>
                     @endif
 
-                    <h2 class="sub-heading h5">Secure your account with Perfect</h2>
-                    <h3 class="main-heading h4 mb-4">Change strong password to protect your account</h3>
-
-                    <div class="tabs mb-3">
-                        <button class="tab-button btn btn-outline-primary me-2 active" onclick="openTab('login', event)">Login Password</button>
-                        <button class="tab-button btn btn-outline-secondary" onclick="openTab('wallet', event)">Wallet Password</button>
-                    </div>
-
-                    <div id="login" class="tab-content active">
-                        <form method="POST" action="{{ route('change.login.password') }}">
-                            @csrf
-                            <label for="current-password-login" class="form-label">Current Password:</label>
-                            <input type="password" id="current-password-login" name="current_password" class="form-control mb-3" required>
-
-                            <label for="new-password-login" class="form-label">New Password:</label>
-                            <input type="password" id="new-password-login" name="new_password" class="form-control mb-3" required>
-
-                            <label for="reenter-password-login" class="form-label">Re-enter Password:</label>
-                            <input type="password" id="reenter-password-login" name="new_password_confirmation" class="form-control mb-3" required>
-
-                            <div class="submit-section">
-                                <button class="submit-btn btn btn-primary">Confirm</button>
+                    <div class="card shadow-sm border-0" style="border-radius: 24px; background: #ffffff; border: 1px solid rgba(10, 34, 69, 0.08); overflow: hidden;">
+                        <div class="card-body p-4 p-md-5">
+                            <div class="mb-4 text-center">
+                                <span class="badge px-3 py-2 rounded-pill mb-2" style="background: rgba(0, 119, 212, 0.1); color: #0077D4; font-weight: 700;">SECURITY CENTER</span>
+                                <h2 class="h3 fw-bold" style="font-family: var(--font-heading); color: #0A2245;">Manage Passwords</h2>
+                                <p class="text-muted small">Update your Greystar account and withdrawal credentials to ensure maximum protection.</p>
                             </div>
-                        </form>
-                    </div>
 
-                    <div id="wallet" class="tab-content" style="display:none;">
-                        <form method="POST" action="{{ route('change.wallet.password') }}">
-                            @csrf
-                            <label for="current-password-wallet" class="form-label">Current Wallet Password:</label>
-                            <input type="password" id="current-password-wallet" name="current_wallet_password" class="form-control mb-3" required>
-
-                            <label for="new-password-wallet" class="form-label">New Wallet Password:</label>
-                            <input type="password" id="new-password-wallet" name="new_wallet_password" class="form-control mb-3" required>
-
-                            <label for="reenter-password-wallet" class="form-label">Re-enter Wallet Password:</label>
-                            <input type="password" id="reenter-password-wallet" name="new_wallet_password_confirmation" class="form-control mb-3" required>
-
-                            <div class="submit-section">
-                                <button class="submit-btn btn btn-primary">Confirm</button>
+                            <div class="d-flex justify-content-center gap-2 mb-4 p-1 bg-light rounded-pill" style="max-width: 380px; margin: 0 auto;">
+                                <button class="tab-button btn btn-primary flex-fill active" onclick="openTab('login', event)" style="border-radius: 9999px; font-weight: 700; font-size: 14px;">Login Password</button>
+                                <button class="tab-button btn btn-light flex-fill" onclick="openTab('wallet', event)" style="border-radius: 9999px; font-weight: 700; font-size: 14px; color: #64748B;">Wallet Password</button>
                             </div>
-                        </form>
+
+                            <div id="login" class="tab-content active">
+                                <form method="POST" action="{{ route('change.login.password') }}">
+                                    @csrf
+                                    <div class="mb-3">
+                                        <label for="current-password-login" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Current Login Password</label>
+                                        <input type="password" id="current-password-login" name="current_password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="new-password-login" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">New Login Password</label>
+                                        <input type="password" id="new-password-login" name="new_password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="reenter-password-login" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Confirm New Password</label>
+                                        <input type="password" id="reenter-password-login" name="new_password_confirmation" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="submit-section">
+                                        <button class="btn btn-primary w-100 py-3" style="border-radius: 9999px; font-family: var(--font-heading); font-weight: 700; font-size: 16px;">Update Login Password</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div id="wallet" class="tab-content" style="display:none;">
+                                <form method="POST" action="{{ route('change.wallet.password') }}">
+                                    @csrf
+                                    <div class="mb-3">
+                                        <label for="current-password-wallet" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Current Wallet Password</label>
+                                        <input type="password" id="current-password-wallet" name="current_wallet_password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="new-password-wallet" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">New Wallet Password</label>
+                                        <input type="password" id="new-password-wallet" name="new_wallet_password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="reenter-password-wallet" class="form-label fw-bold" style="font-family: var(--font-heading); color: #0A2245; font-size: 14px;">Confirm Wallet Password</label>
+                                        <input type="password" id="reenter-password-wallet" name="new_wallet_password_confirmation" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 12px; border: 1px solid rgba(10, 34, 69, 0.15);" required>
+                                    </div>
+
+                                    <div class="submit-section">
+                                        <button class="btn btn-primary w-100 py-3" style="border-radius: 9999px; font-family: var(--font-heading); font-weight: 700; font-size: 16px;">Update Wallet Password</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -7,7 +7,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
     <!-- Page Styles -->
     <link rel="stylesheet" href="{{ asset('css/login-style.css') }}">
@@ -25,7 +25,7 @@
     <!-- Auth Card -->
     <main class="auth-wrapper">
         <section class="auth-card" role="dialog" aria-labelledby="signin-title" aria-describedby="signin-subtitle">
-            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" class="logo" style="filter: brightness(0) invert(1)">
+            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" alt="Greystar" class="logo">
 
             <header class="login-header">
                 <h1 id="signin-title">Welcome back</h1>
@@ -84,11 +84,8 @@
 
     @include('user.layout.chat')
 
-    @php
-        if (auth()->check()) {
-            header('Location: ' . url('/home'));
-            exit;
-        }
-    @endphp
+    @auth
+        <script>window.location.href = "{{ url('/dashboard') }}";</script>
+    @endauth
 </body>
 </html>
