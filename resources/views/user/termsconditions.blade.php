@@ -30,7 +30,7 @@
                         <p>
                             Welcome to Greystar. Greystar provides exclusive, invitation-only lifestyle management services.
                         </p>
-                        <p>Brookfield Properties (referred to in these Terms as "we," "us," "our," and "Brookfield") is a limited liability company incorporated in New York and has its registered office at 79 Laight Street New York, NY 10013, US. You agree that by accessing the App, you have read, understood, and agreed to be bound by the Agreement. Our company registered number is 511210.</p>
+                        <p>Greystar (referred to in these Terms as "we," "us," "our," and "Greystar") is a limited liability company and has its registered office at 250 Vesey Street, New York, NY, USA. You agree that by accessing the App, you have read, understood, and agreed to be bound by the Agreement. Our company registered number is 511210.</p>
                         <p>These Terms & Conditions, together with our Club Rules (which are incorporated into these Terms & Conditions) and Privacy Policy (which you can view here) (collectively, the "Terms") govern your access to, and use of, the Greystar website, www.greystar.online, any services that we may offer from time to time (together with our website and our "Services"), and any other features or content (including any information, text, graphics, photos, comments, reviews, links, or other materials uploaded, downloaded or appearing on, or linked to the Services) offered from time to time by Greystar in connection with the Services (collectively referred to as "Content"). Your access to and use of the Services is conditional on your acceptance of and compliance with these Terms. If you do not agree to these Terms, please refrain from using our Services.</p>
                         <h3>1. Account Registration:</h3>
                         <p>
@@ -95,7 +95,7 @@
                         <h3>7. Limitation of Liability:</h3>
                         <p>
                             This section of the terms is important and you should read it carefully.<br>
-                            To the maximum extent permitted by applicable law, Brookfield Properties and its subsidiaries, affiliates, officers, employees, agents, partners, and licensors will not be liable for any:<br>
+                            To the maximum extent permitted by applicable law, Greystar and its subsidiaries, affiliates, officers, employees, agents, partners, and licensors will not be liable for any:<br>
                             7.1. Loss to you which was not a reasonably foreseeable consequence of our breaching these Terms or otherwise failing to use reasonable skill and care in our provision of the Services;<br>
                             7.2. Loss to you which was caused by the actions or omissions of any third party (including any third party to whom we may have introduced you);<br>
                             7.3. Damage to your property (including data and digital devices), unless such damage is caused by our failing to provide the Services with reasonable skill and care. However, we will not be liable for damage which you could have avoided by following our advice to apply an update offered to you free of charge or for damage which was caused by you failing to correctly follow installation instructions or to have in place any minimum system requirements advised by us; or<br>
@@ -107,8 +107,8 @@
                         </p>
                         <h3>8. Governing Law and Jurisdiction:</h3>
                         <p>
-                            8.1. This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction where Brookfield Properties is registered.<br>
-                            8.2. Any disputes arising from this Agreement shall be resolved by the courts of the jurisdiction where Brookfield Properties is registered.<br>
+                            8.1. This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction where Greystar is registered.<br>
+                            8.2. Any disputes arising from this Agreement shall be resolved by the courts of the jurisdiction where Greystar is registered.<br>
 
                             We provide the Services for private use. Any commercial use of the Services by you requires our prior written consent, and our liability for such commercial use falls outside the scope of these Terms.<br><br>
 

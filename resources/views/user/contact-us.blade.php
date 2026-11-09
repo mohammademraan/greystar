@@ -116,7 +116,7 @@
                                 <div class="contnet">
                                     <h3> Office Address </h3>
                                     <p>
-                                        Brookfield Properties<br>
+                                        Greystar Real Estate<br>
                                         250 Vesey Street, 15th Floor, New York, NY 10281, USA
                                     </p>
                                 </div>
@@ -134,7 +134,7 @@
                                     <h3> General Enquiries </h3>
                                     <p>
                                         Phone: +1 212-417-7000<br>
-                                        Email: info@brookfieldproperties.com
+                                        Email: info@greystar.com
                                     </p>
                                 </div>
                             </div>

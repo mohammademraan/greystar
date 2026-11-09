@@ -11,10 +11,10 @@
     <!-- Fav Icon -->
     <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
     <!-- Fav Icon -->
-    <!-- Google Fonts -->
-    <link rel='stylesheet'
-        href='https://fonts.googleapis.com/css?family=Spartan%3A400%2C500%2C600%2C700%2C800%2C900%7CInter%3A300%2C400%2C500%2C600%2C700%2C800%2C900&amp;subset=latin%2Clatin-ext'
-        type='text/css' media='all' />
+    <!-- Google Fonts: Manrope (Headings) & Newsreader (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- Google Fonts -->
     <!-- Style -->
     <link rel='stylesheet' href='assets/css/bootstrap.min.css' type='text/css' media='all' />
@@ -28,6 +28,8 @@
     <link rel='stylesheet' href='assets/css/scss/elements/theme-css.css' type='text/css' media='all' />
     <link rel='stylesheet' id="creote-color-switcher-css" href='assets/css/scss/elements/color-switcher/color.css'
         type='text/css' media='all' />
+    <!-- Greystar Design System -->
+    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}" type="text/css" media="all" />
     <!-- Style-->
     <!----woocommerce---->
     <link rel='stylesheet' href='assets/css/woocommerce-layout.css' type='text/css' media='all' />
@@ -66,7 +68,7 @@
                                             <i class="icon-email"></i>
                                             <div class="text">
                                                 <small>Email</small>
-                                                <a href="mailto:info@brookfieldproperties.com">info@brookfieldproperties.com</a>
+                                                <a href="mailto:contact@greystar.com">contact@greystar.com</a>
                                             </div>
                                         </div>
                                     </div>
@@ -224,7 +226,7 @@
                                                 </div>
                                                 <div class="con_content">
                                                     <h5> Email :</h5>
-                                                    <a href="mailto:info@brookfieldproperties.com"> info@brookfieldproperties.com</a>
+                                                    <a href="mailto:contact@greystar.com"> contact@greystar.com</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -318,7 +320,7 @@
                                 <div class="pd_top_10"></div>
                                 <!--===============spacing==============-->
                                 <div class="footer_copy_content color_white">
-                                    © 2025 Greystar. All Rights Reserved.
+                                    &copy; 2026 Greystar Worldwide, LLC. All Rights Reserved.
                                 </div>
                                 <!--===============spacing==============-->
                                 <div class="pd_bottom_10"></div>
