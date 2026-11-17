@@ -171,5 +171,4 @@
     </section>
 
     {{-- Chat Widget --}}
-    @include('user.layout.chat')
 @endsection

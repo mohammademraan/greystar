@@ -153,5 +153,4 @@
     </div>
 </section>
 
-@include('user.layout.chat')
 @endsection

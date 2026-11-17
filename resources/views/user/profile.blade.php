@@ -174,5 +174,4 @@
     });
 </script>
 
-@include('user.layout.chat')
 @endsection

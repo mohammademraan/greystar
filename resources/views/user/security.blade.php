@@ -116,5 +116,4 @@
     document.getElementById('login').style.display = 'block';
 </script>
 
-@include('user.layout.chat')
 @endsection
