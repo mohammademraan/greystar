@@ -25,7 +25,7 @@
     <link href="{{ asset('assets/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css">
 
     <!-- Greystar Design System -->
-    <link href="{{ asset('css/greystar-design-system.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/greystar-design-system.css') }}?v={{ filemtime(public_path('css/greystar-design-system.css')) }}" rel="stylesheet" type="text/css">
 
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -54,110 +54,13 @@
     </div>
     <!-- ***** Preloader End ***** -->
 
-    <!-- ***** Header Area Start ***** -->
-    <header class="header-area">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <nav class="main-nav">
-                        <!-- ***** Logo Start ***** -->
-                        <a href="{{ url('/') }}" class="logo">
-                            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" class="light-logo" height="50px" alt="Greystar" style="filter: brightness(0) invert(1)" />
-                            <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" class="dark-logo" height="50px" alt="Greystar" />
-                        </a>
-                        <!-- ***** Logo End ***** -->
+    <!-- ***** Portal Header Start ***** -->
+    @include('user.layout.portal-header')
+    <!-- ***** Portal Header End ***** -->
 
-                        <!-- ***** Menu Start ***** -->
-                        <ul class="nav">
-                            <li><a href="{{ url('/dashboard') }}">Dashboard</a></li>
-                            <li><a href="{{ url('/data-optimization') }}">Generate Lots</a></li>
-                            <li><a href="{{ url('/history') }}">History</a></li>
-                            <li><a href="{{ url('/profile') }}">Profile</a></li>
-                            <li><a href="{{ url('/wallet-information') }}">Wallet</a></li>
-                            <li><a href="{{ url('/contact-us') }}" class="btn-nav-line btn-sm">Contact</a></li>
-                        </ul>
-                        <a class="menu-trigger">
-                            <span>Menu</span>
-                        </a>
-                        <!-- ***** Menu End ***** -->
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- ***** Header Area End ***** -->
-
-    @yield('content')
-
-    <!-- ***** Footer Start ***** -->
-    <footer>
-        <div class="container">
-            <div class="row">
-
-                <div class="col-lg-5 col-md-12 col-sm-12">
-                    <a href="{{ url('/') }}" class="logo">
-                        <img src="{{ asset('Apartments & Homes for Rent _ Greystar/imgi_19_GreystarLogo_Navy_NoTagline.png') }}" height="50px" alt="Greystar" style="filter: brightness(0) invert(1)">
-                    </a>
-                    <div class="text mt-3">
-                        Greystar — trusted real estate and community services. Manage your account, wallet and orders from your dashboard.
-                    </div>
-                </div>
-
-                <div class="col-lg-2 col-md-4 col-sm-6 col-6">
-                    <h5>Helpful Links</h5>
-                    <ul class="footer-nav">
-                            <li><a href="{{ Route::has('recharge') ? route('recharge') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Recharge</span></a></li>
-                            <li><a href="{{ Route::has('redemption') ? route('redemption') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Redeem</span></a></li>
-                            <li><a href="{{ Route::has('recharge.history') ? route('recharge.history') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Recharge History</span></a></li>
-                            <li><a href="{{ Route::has('redemption.history') ? route('redemption.history') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Redemption History</span></a></li>
-                            <li><a href="{{ Route::has('membership') ? route('membership') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Membership</span></a></li>
-                            <li><a href="{{ Route::has('termsconditions') ? route('termsconditions') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Terms &amp; Conditions</span></a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-4 col-sm-6 col-6">
-                    <h5>Account</h5>
-                    <ul class="footer-nav">
-                        @auth
-                            <li><a href="{{ Route::has('dashboard') ? route('dashboard') : url('/dashboard') }}"><i class="fa fa-angle-right"></i><span>Dashboard</span></a></li>
-                            <li><a href="{{ Route::has('data-optimization') ? route('data-optimization') : ( Route::has('generate.order') ? route('generate.order') : route('user.login') ) }}"><i class="fa fa-angle-right"></i><span>Generate Lots</span></a></li>
-                            <li><a href="{{ Route::has('history') ? route('history') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>History</span></a></li>
-                            <li><a href="{{ Route::has('profile') ? route('profile') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Profile</span></a></li>
-                            <li><a href="{{ Route::has('wallet-information') ? route('wallet-information') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Wallet</span></a></li>
-                            <li><a href="{{ Route::has('support') ? route('support') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Support</span></a></li>
-                        @else
-                            <li><a href="{{ route('user.login') }}"><i class="fa fa-angle-right"></i><span>Login</span></a></li>
-                            <li><a href="{{ Route::has('user-register') ? route('user-register') : route('user.login') }}"><i class="fa fa-angle-right"></i><span>Register</span></a></li>
-                        @endauth
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-4 col-sm-12">
-                    <div class="address">
-                        <p class="mb-1"><strong>Contact</strong></p>
-                        <p class="mb-1">250 Vesey Street, 15th Floor<br>New York, NY 10281, USA</p>
-                        <p class="mb-1">Phone: +1 212-417-7000</p>
-                        <p><a href="mailto:contact@greystar.com">contact@greystar.com</a></p>
-
-                        <ul class="social">
-                            <li><a href="#"><i class="fa fa-facebook-square"></i></a></li>
-                            <li><a href="#"><i class="fa fa-twitter-square"></i></a></li>
-                            <li><a href="#"><i class="fa fa-linkedin-square"></i></a></li>
-                            <li><a href="#"><i class="fa fa-github-square"></i></a></li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-lg-12">
-                    <p class="copyright">&copy; 2026 Greystar Worldwide, LLC. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- ***** Footer End ***** -->
+    <main class="gs-portal-main">
+        @yield('content')
+    </main>
 
     <!-- jQuery -->
     <script src="{{ asset('assets/js/jquery-3.6.0.min.js') }}"></script>
@@ -228,86 +131,19 @@
         .btn-primary-line:hover,
         .btn-white-line:hover,
         .theme-btn:hover {
-            filter: brightness(0.92);
+            filter: brightness(1.05);
+            text-decoration: none !important;
+            transform: translateY(-2px);
+            animation: gsBtnRgbGlow 2.8s linear infinite !important;
         }
 
-        /* Footer styling */
-        footer {
-            background-color: var(--color-footer) !important;
-            color: #FFFFFF !important;
-            padding-top: 60px;
-            padding-bottom: 30px;
-        }
-
-        footer h5 {
-            color: #FFFFFF !important;
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        footer .footer-nav li a,
-        footer .text,
-        footer .address p,
-        footer .address a {
-            color: rgba(255, 255, 255, 0.8) !important;
-            font-family: var(--font-body);
-            font-size: 14px;
-        }
-
-        footer .footer-nav li a:hover,
-        footer .address a:hover {
-            color: #FFFFFF !important;
-            text-decoration: underline;
-        }
-
-        footer .copyright {
-            color: rgba(255, 255, 255, 0.6) !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            padding-top: 20px;
-            font-size: 13px;
-        }
-
-        /* ===== Header/Nav Styles ===== */
-        .header-area {
-            background: var(--glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(206, 211, 218, 0.4);
-            box-shadow: 0 4px 20px rgba(10, 34, 69, 0.04);
-            transition: all 0.3s ease;
-        }
-
-        .header-area .nav > li { margin-left: 14px; }
-        .header-area .nav > li > a {
-            font-family: var(--font-body);
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--color-ink) !important;
-            transition: color .2s ease;
-        }
-
-        .header-area .nav > li > a:hover {
-            color: var(--color-primary) !important;
-        }
-
-        .header-area .nav > li > a.btn-nav-line {
-            background: linear-gradient(to right, #0077D4 0%, #0077D4 50%, #00477F 100%) !important;
-            border: none !important;
-            color: #FFFFFF !important;
-            border-radius: var(--radius-pill) !important;
-            padding: 8px 20px !important;
-        }
-
-        .header-area .logo .light-logo { display: none !important; }
-        .header-area .logo .dark-logo { display: inline-block !important; }
-
-        @media (min-width: 992px) {
-            body:not(.home-body) {
-                padding-top: 86px;
-            }
+        .gs-portal-main {
+            min-height: calc(100vh - 72px - 380px);
         }
     </style>
+
+    <!-- Mobile Floating Crystal RGB Navigation -->
+    @include('user.layout.mobile-nav')
 
 </body>
 

@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Greystar Design System CSS -->
-    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}?v={{ filemtime(public_path('css/greystar-design-system.css')) }}">
     <link rel="icon" href="{{ asset('assets/images/favicon.ico') }}" type="image/x-icon">
 </head>
 <body>

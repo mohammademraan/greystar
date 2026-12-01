@@ -58,12 +58,23 @@
                   </div>
               </div>
               <!-- /.form group -->
-               <!--Short Description -->
+               <!-- Primary Image -->
                <div class="form-group">
-                <label>Image</label>
-                  <div class="input-group" id="reservationdatetime" data-target-input="nearest">
-                      <input type="file" name="image" class="form-control"/>
+                <label>Primary Image (Main Cover Photo) <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                      <input type="file" name="image" class="form-control" accept="image/*" required />
                   </div>
+                  <small class="text-muted">This image is stored as the primary photo in the main Order List table.</small>
+              </div>
+              <!-- /.form group -->
+
+              <!-- Additional Gallery Images -->
+              <div class="form-group">
+                <label>Additional Gallery Photos (Multiple)</label>
+                  <div class="input-group">
+                      <input type="file" name="gallery_images[]" class="form-control" multiple accept="image/*" />
+                  </div>
+                  <small class="text-muted">Select multiple additional photos to store in the order_list_images table.</small>
               </div>
               <!-- /.form group -->
 

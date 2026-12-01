@@ -12,8 +12,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use League\Flysystem\FilesystemException;
 
 class ProfileController extends Controller
 {
@@ -94,6 +97,64 @@ class ProfileController extends Controller
         return view('user.profile', ['userData' => $userData]);
     }
 
+    public function editProfile()
+    {
+        return view('user.profile-edit', ['user' => Auth::user()]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9._]+$/', Rule::unique('users', 'username')->ignore($user->id)],
+            'phone' => ['required', 'string', 'max:255', Rule::unique('users', 'phone')->ignore($user->id)],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:1024'],
+        ]);
+
+        $photoPath = null;
+        $previousPhotoPath = $user->profile_photo_path;
+
+        if ($request->hasFile('photo')) {
+            try {
+                $photoPath = $request->file('photo')->storePublicly('profile-photos', 'public');
+                $photoWasStored = is_string($photoPath)
+                    && Storage::disk('public')->exists($photoPath);
+
+                if ($photoWasStored === false) {
+                    return back()
+                        ->withErrors(['photo' => 'The profile photo could not be saved. Please try again or contact support.'])
+                        ->withInput();
+                }
+            } catch (FilesystemException $exception) {
+                report($exception);
+
+                return back()
+                    ->withErrors(['photo' => 'The profile photo could not be saved. Please try again or contact support.'])
+                    ->withInput();
+            }
+        }
+
+        $profileInformation = [
+            'name' => $validated['name'],
+            'username' => $validated['username'],
+            'phone' => $validated['phone'],
+        ];
+
+        if ($photoPath !== null) {
+            $profileInformation['profile_photo_path'] = $photoPath;
+        }
+
+        $user->forceFill($profileInformation)->save();
+
+        if ($photoPath !== null && $previousPhotoPath) {
+            Storage::disk('public')->delete($previousPhotoPath);
+        }
+
+        return redirect()->route('profile.edit')->with('profile_status', 'Profile information updated successfully.');
+    }
+
     public function show()
     {
         // Get the currently authenticated user
@@ -167,8 +228,18 @@ class ProfileController extends Controller
             'overpriced_amount' => $overpricedAmount, // Add the overpriced amount
         ];
 
+        // Fetch real property places from OrderList table
+        $orderPlaces = OrderList::whereIn('status', ['active', 'Active'])
+            ->whereNotNull('image')
+            ->inRandomOrder()
+            ->take(6)
+            ->get();
+
         // Pass the data to the data-optimization view
-        return view('user.data-optimization', ['userData' => $userData]);
+        return view('user.data-optimization', [
+            'userData' => $userData,
+            'orderPlaces' => $orderPlaces,
+        ]);
     }
 
     public function userRegisteration(Request $request)
@@ -237,6 +308,7 @@ class ProfileController extends Controller
             $user->credibility = 100;
             $user->status = 'active';
             $user->wallet_status = 'deactive';
+            $user->withdrawal_status = 'deactive';
             $user->user_type = 0;
             $user->min_withdraw = 50;
             $user->max_withdraw = 500;
@@ -286,6 +358,7 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
         $wallet = UserVallet::where('user_id', $user->id)->first();
+        $walletBindingBlocked = $user->status === 'deactive' && $user->wallet_status === 'deactive';
 
         // Hardcoded valid options for currencies and blockchain networks
         $currencies = ['USDT', 'USDC', 'ETH', 'BTC'];
@@ -293,6 +366,7 @@ class ProfileController extends Controller
 
         return view('user.wallet-info', [
             'wallet' => $wallet,
+            'walletBindingBlocked' => $walletBindingBlocked,
             'currencies' => $currencies,
             'blockchainNetworks' => $blockchainNetworks,
         ]);
@@ -300,6 +374,13 @@ class ProfileController extends Controller
 
     public function storeWalletInformation(Request $request)
     {
+        $user = Auth::user();
+
+        if ($user->status === 'deactive' && $user->wallet_status === 'deactive') {
+            return redirect()->route('wallet-information')
+                ->with('error', 'Wallet binding is disabled while your account and wallet statuses are both deactivated. Please contact support.');
+        }
+
         // Validate the request data
         $request->validate([
             'vallet-address' => 'required|string|max:255',
@@ -307,8 +388,6 @@ class ProfileController extends Controller
             'currency' => 'required|string',
             'blockchain' => 'required|string',
         ]);
-
-        $user = Auth::user();
 
         // Map the request fields to the appropriate database columns
         $walletData = [
@@ -486,6 +565,9 @@ class ProfileController extends Controller
         $membership = Auth::user()->membershipLevel;
         if ($user->wallet_status != 'active') {
             return redirect()->back()->with('error', 'Your withdrawal is on hold, please contact support.');
+        }
+        if ($user->withdrawal_status !== 'active') {
+            return redirect()->back()->with('error', 'Withdrawals are disabled for your account. Please contact support.');
         }
         // Get the count of the user's orders for today with status 'active'
         $todaysOrdersCount = Orders::where('user_id', $userId)

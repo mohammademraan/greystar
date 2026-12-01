@@ -111,6 +111,7 @@
                                         <th>Membership</th>
                                         <th>Status</th>
                                         <th>W Status</th>
+                                        <th>Withdrawal Status</th>
                                         <th>Registration Time</th>
                                         <th>Last Login</th>
                                         <th>Actions</th>
@@ -136,6 +137,9 @@
                                             </span></td>
                                             <td><span class="badge badge-{{ $item['user']->wallet_status == 'active' ? 'success' : 'danger' }}">
                                                 {{ ucfirst($item['user']->wallet_status) }}
+                                            </span></td>
+                                            <td><span class="badge badge-{{ $item['user']->withdrawal_status == 'active' ? 'success' : 'danger' }}">
+                                                {{ ucfirst($item['user']->withdrawal_status) }}
                                             </span></td>
                                             <td>{{ $item['user']->created_at->format('Y-m-d H:i:s') }}</td>
                                             <td>{{ $item['user']->updated_at->format('Y-m-d H:i:s') }}</td>

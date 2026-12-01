@@ -37,9 +37,14 @@
                         </div>
                     @endif
 
-                    <form action="{{ URL('add-member') }}" method="post">
+                    <form action="{{ URL('add-member') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="card-body">
+                            <div class="form-group">
+                                <label for="member-profile-photo">Profile Photo</label>
+                                <input id="member-profile-photo" type="file" name="photo" accept=".jpg,.jpeg,.png" class="form-control-file" />
+                                <small class="form-text text-muted">Optional. JPG or PNG, up to 1 MB.</small>
+                            </div>
                             <div class="form-group">
                                 <label>Username</label>
                                 <input type="text" id="username" name="username" value="{{ old('username') }}" placeholder="Enter Username"
@@ -94,6 +99,14 @@
                             <div class="form-group">
                                 <label>Maximum Withdraw</label>
                                 <input type="text" name="max_withdraw" value="{{ old('max_withdraw') }}" placeholder="Set Maximum Withdraw Amount" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Withdrawal Status</label>
+                                <select name="withdrawal_status" class="form-control">
+                                    <option value="active" {{ old('withdrawal_status', 'active') == 'active' ? 'selected' : '' }}>Active</option>
+                                    <option value="deactive" {{ old('withdrawal_status') == 'deactive' ? 'selected' : '' }}>Deactivate</option>
+                                </select>
                             </div>
 
                             @if(Auth::user()->user_type == 1)

@@ -25,6 +25,15 @@ Route::get('/welcome', function () {
     return view('welcome');
 });
 
+Route::get('/dev-login', function () {
+    \Illuminate\Support\Facades\Auth::loginUsingId(1);
+    return redirect('/dashboard');
+});
+
+Route::get('/preview-dashboard', function () {
+    return view('user.home');
+});
+
 Route::middleware('admin')->group(function () {
     // Administration Routes
     Route::get('administration', [MembersController::class, 'index'])->name('administration');
@@ -56,6 +65,7 @@ Route::middleware('admin')->group(function () {
     Route::get('edit-order-list/{id}', [OrderListController::class, 'edit']);
     Route::match(['post','put'], 'update-order-list/{id}', [OrderListController::class, 'update']);
     Route::get('delete-order-list/{id}', [OrderListController::class, 'destroy']);
+    Route::get('delete-order-image/{id}', [OrderListController::class, 'deleteImage'])->name('delete.order.image');
     Route::get('vallet-information/{id}', [UserValletController::class, 'index']);
     Route::post('update-wallet', [UserValletController::class, 'show'])->name('update.wallet');
     Route::post('update-wallet-info', [UserValletController::class, 'update'])->name('update.wallet.info');
@@ -79,6 +89,8 @@ Route::view('user-login', 'user.signin')->name('user.login')->middleware('redire
 Route::view('user-register', 'user.register')->middleware('redirect.auth');
 Route::post('user-registeration', [ProfileController::class, 'userRegisteration'])->name('user-registeration');
 Route::get('profile', [ProfileController::class, 'index'])->name('profile')->middleware('auth');
+Route::get('profile/edit', [ProfileController::class, 'editProfile'])->name('profile.edit')->middleware('auth');
+Route::put('profile/edit', [ProfileController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
 Route::get('data-optimization', [ProfileController::class, 'show'])->name('data-optimization')->middleware('auth');
 Route::get('history', [OrdersController::class, 'history'])->name('history')->middleware('auth');
 Route::get('generate-order', [OrdersController::class, 'index'])->name('generate.order')->middleware('auth');

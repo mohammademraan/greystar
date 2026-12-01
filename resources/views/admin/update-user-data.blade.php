@@ -32,9 +32,24 @@
             <div class="card-header">
               <h3 class="card-title">Member Data</h3>
             </div>
-            <form action="{{ URL('update-members', $user->id) }}" method="post">
+            <form action="{{ URL('update-members', $user->id) }}" method="post" enctype="multipart/form-data">
                 @csrf
             <div class="card-body">
+              <div class="form-group">
+                <label for="member-profile-photo">Profile Photo</label>
+                <div class="mb-2">
+                  @if ($user->profile_photo_path)
+                    <img src="{{ asset('storage/' . $user->profile_photo_path) }}" alt="{{ $user->name }}'s profile photo" class="img-thumbnail" style="width: 96px; height: 96px; object-fit: cover;">
+                  @else
+                    <span class="text-muted">No profile photo uploaded.</span>
+                  @endif
+                </div>
+                <input id="member-profile-photo" type="file" name="photo" accept=".jpg,.jpeg,.png" class="form-control-file">
+                <small class="form-text text-muted">Leave blank to keep the current photo. JPG or PNG, up to 1 MB.</small>
+                @error('photo')
+                  <div class="text-danger">{{ $message }}</div>
+                @enderror
+              </div>
               <!-- Username -->
               <div class="form-group">
                 <label>Username</label>
@@ -121,6 +136,15 @@
                                     <select name="wallet_status" class="form-control">
                                         <option value="active" {{ $user->wallet_status == 'active' ? 'selected' : '' }}>Active</option>
                                         <option value="deactive" {{ $user->wallet_status == 'deactive' ? 'selected' : '' }}>Deactivate</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Withdrawal Status</label>
+                                <div class="input-group" id="withdrawal-status">
+                                    <select name="withdrawal_status" class="form-control">
+                                        <option value="active" {{ $user->withdrawal_status == 'active' ? 'selected' : '' }}>Active</option>
+                                        <option value="deactive" {{ $user->withdrawal_status == 'deactive' ? 'selected' : '' }}>Deactivate</option>
                                     </select>
                                 </div>
                             </div>

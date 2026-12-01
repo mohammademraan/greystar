@@ -281,6 +281,8 @@
         <script type='text/javascript' src='assets/js/creote-extension.js'></script>
         <!---========================== javascript ==========================-->
         @include('user.layout.chat')
+        <!-- Mobile Floating Crystal RGB Navigation -->
+        @include('user.layout.mobile-nav')
 </body>
 
 <!-- Mirrored from themepanthers.com/html/creote-html/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 15 Sep 2025 18:36:17 GMT -->
