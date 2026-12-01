@@ -24,6 +24,15 @@
     <section class="content">
         <div class="container-fluid">
 
+            @if (session('order_success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('order_success') }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
+
             <form action="{{ url('update-order-list/' . $order->id) }}" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
@@ -62,32 +71,63 @@
                                     </div>
                                 </div>
                                 <!-- /.form group -->
-                                <!--Image -->
+
+                                <!-- Primary Image (Cover Photo) -->
                                 <div class="form-group">
-                                    <label>Image</label>
-                                    <div class="input-group"data-target-input="nearest">
-                                        <input type="file" name="image" class="form-control" />
+                                    <label>Primary Image (Main Cover Photo)</label>
+                                    <div class="input-group">
+                                        <input type="file" name="image" class="form-control" accept="image/*" />
                                     </div>
                                     @if ($order->image)
-                                        <img src="{{ asset('OrderImages/' . $order->image) }}" alt="Current Image"
-                                            width="200" height="200">
+                                        <div class="mt-2">
+                                            <p class="mb-1 text-muted" style="font-size: 13px;">Current Primary Image:</p>
+                                            <img src="{{ asset('OrderImages/' . $order->image) }}" alt="Current Primary Image"
+                                                width="180" height="130" style="object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+                                        </div>
                                     @endif
                                 </div>
                                 <!-- /.form group -->
 
+                                <!-- Additional Gallery Photos Upload -->
+                                <div class="form-group">
+                                    <label>Add More Gallery Photos (Multiple)</label>
+                                    <div class="input-group">
+                                        <input type="file" name="gallery_images[]" class="form-control" multiple accept="image/*" />
+                                    </div>
+                                    <small class="text-muted">Select multiple additional photos to add to the order_list_images table.</small>
+                                </div>
+                                <!-- /.form group -->
 
+                                <!-- Current Gallery Photos List -->
+                                @if ($order->images && $order->images->count() > 0)
+                                    <div class="form-group">
+                                        <label>Current Gallery Photos ({{ $order->images->count() }})</label>
+                                        <div class="d-flex flex-wrap" style="gap: 12px;">
+                                            @foreach ($order->images as $galleryImg)
+                                                <div style="position: relative; width: 130px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; padding: 4px; background: #fff; text-align: center; margin-right: 8px; margin-bottom: 8px;">
+                                                    <img src="{{ asset('OrderImages/' . $galleryImg->image) }}" alt="Gallery Image" style="width: 100%; height: 90px; object-fit: cover; border-radius: 6px;">
+                                                    <div class="mt-1">
+                                                        <a href="{{ url('delete-order-image/' . $galleryImg->id) }}"
+                                                           class="btn btn-xs btn-danger"
+                                                           onclick="return confirm('Are you sure you want to delete this gallery photo?');"
+                                                           style="font-size: 11px; padding: 2px 8px;">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
 
                                 <!-- form Buttons -->
-                                <div class="form-group">
+                                <div class="form-group mt-3">
                                     <input type="reset" class="btn btn-default" value="Reset" />
                                     <input type="submit" class="btn btn-danger" value="Update Orders List" />
                                 </div>
-                                <!-- /.form buttonss -->
-
-
+                                <!-- /.form buttons -->
 
                             </div>
-
                             <!-- /.card -->
 
                         </div>

@@ -184,6 +184,8 @@ class MembersController extends Controller
             'credibility' => 'required',
             'memLevel' => 'required',
             'username' => 'required',
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:1024'],
+            'withdrawal_status' => 'required|in:active,deactive',
         ]);
 
         $members = new User();
@@ -205,8 +207,13 @@ class MembersController extends Controller
         $members->user_type = $request->input('userType') ?? 0;
         $members->status = 'active';
         $members->wallet_status = 'deactive';
+        $members->withdrawal_status = $request->input('withdrawal_status');
         $members->remember_token = Str::random(10);
         $members->save();
+
+        if ($request->hasFile('photo')) {
+            $members->updateProfilePhoto($request->file('photo'));
+        }
 
         $opening_balance = new Funds();
         $opening_balance->user_id = $members->id;
@@ -263,7 +270,9 @@ class MembersController extends Controller
             'max_withdrawal' => 'nullable',
             'user_status' => 'required',
             'wallet_status' => 'required',
+            'withdrawal_status' => 'required|in:active,deactive',
             'userType' => 'required',
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:1024'],
         ]);
 
         // Update user data
@@ -276,6 +285,7 @@ class MembersController extends Controller
         $user->credibility = $request->input('credibility');
         $user->status = $request->input('user_status');
         $user->wallet_status = $request->input('wallet_status');
+        $user->withdrawal_status = $request->input('withdrawal_status');
         $user->user_type = $request->input('userType');
 
         // Update passwords if provided
@@ -291,6 +301,10 @@ class MembersController extends Controller
         $user->max_withdraw = $request->input('max_withdrawal', $user->max_withdrawal);
 
         $user->save();
+
+        if ($request->hasFile('photo')) {
+            $user->updateProfilePhoto($request->file('photo'));
+        }
 
         return redirect('/administration')->with('upd_success', 'User has been updated successfully.');
     }

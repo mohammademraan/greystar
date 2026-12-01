@@ -54,6 +54,8 @@ class CreateNewUser implements CreatesNewUsers
         'membership_level_id' => 1, // Set the default membership level ID
         'funds' => 0, // Set the default funds
         'status' => 'active', // Set the default status
+        'wallet_status' => 'deactive',
+        'withdrawal_status' => 'deactive',
         'min_withdraw' => 50, // Set the minimum withdrawal amount
         'max_withdraw' => 500, // Set the maximum withdrawal amount
     ]);

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateOrderListRequest;
 use App\Models\OrderList;
+use App\Models\OrderListImage;
 use Illuminate\Http\Request;
 
 class OrderListController extends Controller
@@ -15,7 +16,7 @@ class OrderListController extends Controller
      */
     public function index()
     {
-        $orderList = OrderList::all();
+        $orderList = OrderList::with('images')->get();
 
         return view('admin.ordersList', compact('orderList'));
     }
@@ -42,7 +43,9 @@ class OrderListController extends Controller
             'title' => 'required|string|max:255',
             'price' => 'required|numeric',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3072',
+            'gallery_images' => 'nullable|array',
+            'gallery_images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:3072',
         ]);
 
         // Create a new instance of OrderList
@@ -52,19 +55,30 @@ class OrderListController extends Controller
         $order->description = $validatedData['description'] ?? null;
         $order->status = 'Active';
 
-        // Handle image upload
+        // Handle primary image upload
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $imageName = time().'.'.$image->getClientOriginalExtension();
+            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
             $image->move(public_path('OrderImages'), $imageName);
             $order->image = $imageName;
         }
 
-        // Save the data to the database
+        // Save the main order record
         $order->save();
 
-        // Redirect or return response
-        return redirect('order-list')->with('order_success', 'Order created successfully.');
+        // Handle additional gallery images upload
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $galleryFile) {
+                $galleryImageName = time() . '_' . uniqid() . '.' . $galleryFile->getClientOriginalExtension();
+                $galleryFile->move(public_path('OrderImages'), $galleryImageName);
+
+                $order->images()->create([
+                    'image' => $galleryImageName,
+                ]);
+            }
+        }
+
+        return redirect('order-list')->with('order_success', 'Order created successfully with photos.');
     }
 
     /**
@@ -83,7 +97,7 @@ class OrderListController extends Controller
      */
     public function edit($id)
     {
-        $order = OrderList::findOrFail($id);
+        $order = OrderList::with('images')->findOrFail($id);
         return view('admin.edit-orderlist', compact('order'));
     }
 
@@ -99,7 +113,9 @@ class OrderListController extends Controller
             'title' => 'required|string|max:255',
             'price' => 'required|numeric',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3072',
+            'gallery_images' => 'nullable|array',
+            'gallery_images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:3072',
         ]);
 
         $order = OrderList::findOrFail($id);
@@ -107,22 +123,32 @@ class OrderListController extends Controller
         $order->price = $validatedData['price'];
         $order->description = $validatedData['description'] ?? null;
 
-        // Handle image upload
+        // Handle primary image update
         if ($request->hasFile('image')) {
-            // Delete old image if exists
+            // Delete old primary image if exists
             if ($order->image && file_exists(public_path('OrderImages/' . $order->image))) {
-                unlink(public_path('OrderImages/' . $order->image));
+                @unlink(public_path('OrderImages/' . $order->image));
             }
             $image = $request->file('image');
-            $imageName = time().'.'.$image->getClientOriginalExtension();
+            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
             $image->move(public_path('OrderImages'), $imageName);
             $order->image = $imageName;
         }
 
-        // Save the data to the database
         $order->save();
 
-        // Redirect or return response
+        // Handle new gallery images upload
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $galleryFile) {
+                $galleryImageName = time() . '_' . uniqid() . '.' . $galleryFile->getClientOriginalExtension();
+                $galleryFile->move(public_path('OrderImages'), $galleryImageName);
+
+                $order->images()->create([
+                    'image' => $galleryImageName,
+                ]);
+            }
+        }
+
         return redirect('order-list')->with('order_success', 'Order updated successfully.');
     }
 
@@ -133,15 +159,41 @@ class OrderListController extends Controller
      */
     public function destroy($id)
     {
-        $order = OrderList::findOrFail($id);
+        $order = OrderList::with('images')->findOrFail($id);
 
-        // Delete image if exists
+        // Delete primary image file if exists
         if ($order->image && file_exists(public_path('OrderImages/' . $order->image))) {
-            unlink(public_path('OrderImages/' . $order->image));
+            @unlink(public_path('OrderImages/' . $order->image));
+        }
+
+        // Delete all gallery image files
+        foreach ($order->images as $galleryImg) {
+            if ($galleryImg->image && file_exists(public_path('OrderImages/' . $galleryImg->image))) {
+                @unlink(public_path('OrderImages/' . $galleryImg->image));
+            }
         }
 
         $order->delete();
 
         return redirect('order-list')->with('order_success', 'Order deleted successfully.');
+    }
+
+    /**
+     * Delete an individual gallery image.
+     *
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function deleteImage($id)
+    {
+        $galleryImage = OrderListImage::findOrFail($id);
+
+        if ($galleryImage->image && file_exists(public_path('OrderImages/' . $galleryImage->image))) {
+            @unlink(public_path('OrderImages/' . $galleryImage->image));
+        }
+
+        $galleryImage->delete();
+
+        return redirect()->back()->with('order_success', 'Gallery image deleted successfully.');
     }
 }

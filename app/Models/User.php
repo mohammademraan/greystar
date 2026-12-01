@@ -38,6 +38,7 @@ class User extends Authenticatable
         'credibility',
         'status',
         'wallet_status',
+        'withdrawal_status',
         'user_type',
         'min_withdraw',
         'max_withdraw',

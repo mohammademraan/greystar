@@ -80,11 +80,11 @@ class OrdersController extends Controller
             // Check if today's completed orders count matches the `order_after` value
             if ($todaysCompletedOrdersCount == $selectedOrder->order_after) {
                 $selectedOrderIds = explode(',', $selectedOrder->order_list_id);
-                $orders = OrderList::whereIn('id', $selectedOrderIds)->get();
+                $orders = OrderList::with('images')->whereIn('id', $selectedOrderIds)->get();
 
                 foreach ($orders as $order) {
                     $orderPrice = $order->price;
-                    $commissionRate = 0.30; // Fixed 10% commission for selected orders
+                    $commissionRate = 0.19; // 19% commission for premium / selected orders
                     $commission = $orderPrice * $commissionRate;
                     $totalAmount = $orderPrice + $commission;
 
@@ -105,6 +105,7 @@ class OrdersController extends Controller
                         'commission' => $commission,
                         'total_value' => $totalAmount,
                         'image' => $order->image,
+                        'gallery_images' => $order->images,
                         'overpriced_amount' => $overpricedAmount,
                     ];
                 }
@@ -117,7 +118,8 @@ class OrdersController extends Controller
             // If the conditions do not match, get a random order and save it
             $minPrice = 0.3 * $funds;
             $maxPrice = 0.9 * $funds;
-            $order = OrderList::where('status', 'active')
+            $order = OrderList::with('images')
+                ->where('status', 'active')
                 ->whereBetween('price', [$minPrice, $maxPrice])
                 ->inRandomOrder()
                 ->first();
@@ -129,7 +131,7 @@ class OrdersController extends Controller
             $orderPrice = $order->price;
             $orderImage = $order->image;
 
-            $commissionRate = $membership->commission / 100;
+            $commissionRate = ($membership->commission ?? 0.90) / 100;
             $commission = $orderPrice * $commissionRate;
 
             $totalAmount = $orderPrice + $commission;
@@ -152,6 +154,7 @@ class OrdersController extends Controller
                     'commission' => $commission,
                     'total_value' => $totalAmount,
                     'image' => $orderImage,
+                    'gallery_images' => $order->images,
                     'overpriced_amount' => $overpricedAmount,
                 ],
             ];
@@ -311,7 +314,7 @@ class OrdersController extends Controller
                                 ->get()
                                 ->map(function ($order) use ($selectedOrderIds, $membership) {
                                     $orderPrice = $order->orderList->price;
-                                    $commissionRate = in_array($order->orderList->id, $selectedOrderIds) ? 0.30 : ($membership->commission / 100);
+                                    $commissionRate = in_array($order->orderList->id, $selectedOrderIds) ? 0.19 : (($membership->commission ?? 0.9) / 100);
                                     $commission = $orderPrice * $commissionRate;
                                     $totalAmount = $orderPrice + $commission;
 
@@ -333,7 +336,7 @@ class OrdersController extends Controller
                             ->get()
                             ->map(function ($order) use ($selectedOrderIds, $membership) {
                                 $orderPrice = $order->orderList->price;
-                                $commissionRate = in_array($order->orderList->id, $selectedOrderIds) ? 0.30 : ($membership->commission / 100);
+                                $commissionRate = in_array($order->orderList->id, $selectedOrderIds) ? 0.19 : (($membership->commission ?? 0.9) / 100);
                                 $commission = $orderPrice * $commissionRate;
                                 $totalAmount = $orderPrice + $commission;
 

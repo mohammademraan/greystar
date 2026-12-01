@@ -56,8 +56,13 @@
                                             <td>{{ $item->price }}</td>
                                             <td>{{ $item->description }}</td>
                                             <td>{{ $item->status }}</td>
-                                            <td><img src="{{ asset('OrderImages/' . $item->image) }}" alt="Order Image"
-                                                    width="200" height="200"></td>
+                                            <td>
+                                                <img src="{{ asset('OrderImages/' . $item->image) }}" alt="Order Image"
+                                                    width="120" height="85" style="object-fit: cover; border-radius: 6px;">
+                                                @if($item->images && $item->images->count() > 0)
+                                                    <div class="mt-1"><span class="badge badge-info">+{{ $item->images->count() }} photos</span></div>
+                                                @endif
+                                            </td>
                                             <td><a href="{{ url('edit-order-list/' . $item->id) }}"
                                                     class="btn btn-primary btn-flat">Edit</a>
                                                 <a href="{{ url('delete-order-list/' . $item->id) }}"

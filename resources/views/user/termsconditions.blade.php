@@ -1,126 +1,152 @@
 @extends('user.layout.app-master')
-@section('title', 'Terms and Conditions - Greystar')
+@section('title', 'Terms & Conditions - Greystar')
+@section('body_class', 'wallet-dashboard-body')
+
 @section('content')
+<div class="gs-wallet-app-wrapper" style="min-height: 100vh; background: #F8FAFC; padding-bottom: 95px; font-family: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);">
+    <div class="gs-wallet-app-container" style="max-width: 440px; margin: 0 auto; padding: 18px 16px;">
 
-<section class="page">
-    <div class="cover" data-image="assets/images/photos/parallax.jpg">
-        <div class="page-top">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <h1>Terms and Conditions</h1>
+        <!-- ======================================================================
+             Top Navigation Bar
+             ====================================================================== -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <a href="{{ url('/profile') }}" style="width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0A2245; box-shadow: 0 2px 8px rgba(10, 34, 69, 0.06); border: 1px solid rgba(10, 34, 69, 0.06); text-decoration: none;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </a>
+
+            <div style="text-align: center;">
+                <h1 style="font-size: 18px; font-weight: 800; color: #0A2245; margin: 0; line-height: 1.2;">Terms &amp; Conditions</h1>
+                <span style="font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">Resident Agreement</span>
+            </div>
+
+            <a href="{{ url('/support') }}" style="width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0077D4; box-shadow: 0 2px 8px rgba(10, 34, 69, 0.06); border: 1px solid rgba(10, 34, 69, 0.06); text-decoration: none;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- ======================================================================
+             Hero Overview Card
+             ====================================================================== -->
+        <div style="background: linear-gradient(135deg, #0A2245 0%, #0077D4 100%); border-radius: 24px; padding: 22px 20px; color: #FFFFFF; box-shadow: 0 10px 25px rgba(0, 119, 212, 0.22); margin-bottom: 20px; position: relative; overflow: hidden;">
+            <div style="position: absolute; right: -25px; bottom: -25px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%); pointer-events: none;"></div>
+
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px;">
+                Legal &amp; Regulatory Protocol
+            </div>
+
+            <h2 style="font-size: 20px; font-weight: 800; line-height: 1.3; margin: 0 0 8px 0; color: #FFFFFF;">
+                Greystar User &amp; Allocation Terms
+            </h2>
+            <p style="font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); margin: 0;">
+                Greystar LLC (Registered Entity #511210, 250 Vesey Street, New York, NY) provides exclusive real estate allocation and appraisal services. By using our services, you accept these binding terms.
+            </p>
+        </div>
+
+        <!-- ======================================================================
+             Terms Sections Accordion / Cards Stack
+             ====================================================================== -->
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;">
+
+            <!-- Section 1 -->
+            <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; border: 1px solid rgba(10, 34, 69, 0.06); box-shadow: 0 2px 8px rgba(10, 34, 69, 0.04);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 10px; background: #EFF6FF; color: #0077D4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">
+                        1
                     </div>
-                    <div class="col-lg-12 text-center">
-                        <ol class="breadcrumb">
-                            <li><a href="{{ url('/dashboard') }}">Dashboard</a></li>
-                            <li class="active">Terms and Conditions</li>
-                        </ol>
-                    </div>
+                    <div style="font-size: 14px; font-weight: 800; color: #0A2245;">Account Registration &amp; Identity</div>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.6;">
+                    <p style="margin: 0 0 8px 0;"><strong>1.1. Age Requirement:</strong> All participants must be at least 18 years old to establish a verified account on Greystar.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>1.2. Phone Identity:</strong> Each unique telephone number can only be bound to a single Greystar resident profile.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>1.3. Single Wallet Binding:</strong> Re-binding the same crypto payout address across multiple user accounts is strictly prohibited by risk management.</p>
+                    <p style="margin: 0;"><strong>1.4. Credential Security:</strong> You are solely responsible for maintaining the confidentiality of your login and withdrawal PIN.</p>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <div class="page-bottom pbottom-70">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="paragraph-section">
-                        <h2 class="mb-3">ABOUT OUR TERMS AND CONDITIONS</h2>
-                        <p>
-                            Welcome to Greystar. Greystar provides exclusive, invitation-only lifestyle management services.
-                        </p>
-                        <p>Greystar (referred to in these Terms as "we," "us," "our," and "Greystar") is a limited liability company and has its registered office at 250 Vesey Street, New York, NY, USA. You agree that by accessing the App, you have read, understood, and agreed to be bound by the Agreement. Our company registered number is 511210.</p>
-                        <p>These Terms & Conditions, together with our Club Rules (which are incorporated into these Terms & Conditions) and Privacy Policy (which you can view here) (collectively, the "Terms") govern your access to, and use of, the Greystar website, www.greystar.online, any services that we may offer from time to time (together with our website and our "Services"), and any other features or content (including any information, text, graphics, photos, comments, reviews, links, or other materials uploaded, downloaded or appearing on, or linked to the Services) offered from time to time by Greystar in connection with the Services (collectively referred to as "Content"). Your access to and use of the Services is conditional on your acceptance of and compliance with these Terms. If you do not agree to these Terms, please refrain from using our Services.</p>
-                        <h3>1. Account Registration:</h3>
-                        <p>
-                            1.1. You must be at least 18 years old to create an account on Greystar.<br>
-                            1.2. Each phone number can only be registered to one account.<br>
-                            1.3. Do not re-bind the same wallet to another platform account; appropriate action will be taken if you do.<br>
-                            1.4. Keep your account and redemption passwords confidential. The platform will not be liable for any damages caused by unauthorized access.
-                        </p>
-                        <h3>2. Platform Usage:</h3>
-                        <p>
-                            2.1. The system randomly allocates data package deals, and once allocated, changes, cancellations, or abandonment of bookings are strictly prohibited.<br>
-                            2.2. Any inappropriate use of the account will result in legal action.<br>
-                            2.3. Users must comply with all applicable laws and regulations when using the platform.<br>
-                            2.4. The platform may require additional verification steps, such as identity verification or address verification, before allowing users to use certain features.<br>
-                            2.5. The platform reserves the right to terminate or suspend user accounts at any time, with or without cause.<br>
-                            2.6. Users must provide accurate and up-to-date information when registering an account and using the platform.<br>
-                            2.7. Users must not engage in any fraudulent activity, including creating multiple accounts or manipulating the system to receive more data orders than allowed.<br>
-                            2.8. Users must not share their account information, including login credentials and redemption codes, with anyone else.<br>
-                            2.9. The platform reserves the right to restrict or terminate a user's access to certain features or services if the user violates any of the terms and conditions.<br>
-                            2.10. Users must agree to receive communication from the platform, including messages and notifications regarding their account and data package deals.
-                        </p>
-                        <h3>3. Data Orders:</h3>
-                        <p>
-                            3.1. Ensure that all data orders are completed before you can redeem or reset your account.<br>
-                            3.2. Accounts with a balance of less than $50 cannot accept data orders. Ensure that you have a balance of at least $50 before generating any data orders. The minimum redemption is $50.<br>
-                            3.3. Data orders must be completed within one day of acceptance. If unable to complete within one day, inform customer service immediately.<br>
-                            3.4. Daily orders may contain 0-3 ultimate daily data bundles.<br>
-                            3.5. Every ultimate data bundle will contain 1-2 ultimate data items.<br>
-                            3.6. All exchange rates will follow the regulations of the platformâ€™s financial department, and rates may vary frequently.<br>
-                            3.7. An upgrade on Member Tier Level may reward an Ultimate Package.<br>
-                            3.8. Any delay in completion must be approved by the Merchant. The platform will calculate the delay fee according to the Merchant's delay fee. Please contact Customer Service for more information.<br>
-                            3.9. Failure to complete the data order within the given time frame may result in the account being permanently frozen, and the amount in the account may not be withdrawn.<br>
-                            3.10. Accounts can only be deleted when they are completed and have 0 views.<br>
-                            3.11. Daily orders may contain random Ultimate Data.
-                        </p>
-                        <h3>4. Redemption:</h3>
-                        <p>
-                            4.1. Redemption of views can only be submitted once all the data orders are completed.<br>
-                            4.2. You can redeem your earned funds on the platform, subject to certain conditions.<br>
-                            4.3. All daily data packages must be completed before redemption or resetting of your account.<br>
-                            4.4. Before proceeding with redemption, ensure that you have bound your redemption address on the platform.<br>
-                            4.5. Redeem your funds via the "Redemption" interface in the menu. Click the "Redemption" button, input the amount you want to redeem and your redemption PIN to proceed.<br>
-                            4.6. The redemption duration is within 20 minutes, subject to the platform's operating hours.<br>
-                            4.7. Redemptions can only be applied if the credit score is 100. If it is less than 100, please contact live support for details.<br>
-                            4.8. New users must activate their account to proceed with redemption.
-                        </p>
-                        <h3>5. Liability and Disputes:</h3>
-                        <p>
-                            5.1. The platform is not responsible for any loss or damage resulting from the use of the platform or any data packages booked through the platform.<br>
-                            5.2. Users are responsible for ensuring that they have the necessary funds in their account to complete any data deals they accept.<br>
-                            5.3. The platform is not responsible for any loss of funds resulting from the user's failure to complete a data deal or from any unauthorized access to the user's account.<br>
-                            5.4. The platform reserves the right to investigate and take appropriate action against any user suspected of engaging in fraudulent activity.<br>
-                            5.5. The platform may collect and use personal information in accordance with its privacy policy.<br>
-                            5.6. Only one wallet can be used to transfer funds from one account, and the wallet address must match the account withdrawal address.
-                        </p>
-                        <h3>6. Modifications and Termination:</h3>
-                        <p>
-                            6.1. The platform reserves the right to modify or update the terms and conditions at any time without prior notice. It is the user's responsibility to review the terms periodically.<br>
-                            6.2. The platform may terminate or suspend user accounts at any time, with or without cause.<br>
-                            6.3. The platform may charge fees for certain services or features, and users will be notified of any such fees before they are incurred.
-                        </p>
-                        <h3>7. Limitation of Liability:</h3>
-                        <p>
-                            This section of the terms is important and you should read it carefully.<br>
-                            To the maximum extent permitted by applicable law, Greystar and its subsidiaries, affiliates, officers, employees, agents, partners, and licensors will not be liable for any:<br>
-                            7.1. Loss to you which was not a reasonably foreseeable consequence of our breaching these Terms or otherwise failing to use reasonable skill and care in our provision of the Services;<br>
-                            7.2. Loss to you which was caused by the actions or omissions of any third party (including any third party to whom we may have introduced you);<br>
-                            7.3. Damage to your property (including data and digital devices), unless such damage is caused by our failing to provide the Services with reasonable skill and care. However, we will not be liable for damage which you could have avoided by following our advice to apply an update offered to you free of charge or for damage which was caused by you failing to correctly follow installation instructions or to have in place any minimum system requirements advised by us; or<br>
-                            7.4. Business losses, including:<br>
-                            (i) Loss of profits, sales, or contracts;<br>
-                            (ii) Loss of income or revenue;<br>
-                            (iii) Loss of business opportunity or goodwill or reputation; or<br>
-                            (iv) Wasted management or office time.
-                        </p>
-                        <h3>8. Governing Law and Jurisdiction:</h3>
-                        <p>
-                            8.1. This Agreement shall be governed by and construed in accordance with the laws of the jurisdiction where Greystar is registered.<br>
-                            8.2. Any disputes arising from this Agreement shall be resolved by the courts of the jurisdiction where Greystar is registered.<br>
-
-                            We provide the Services for private use. Any commercial use of the Services by you requires our prior written consent, and our liability for such commercial use falls outside the scope of these Terms.<br><br>
-
-                            These terms shall affect your statutory rights as a consumer or limit or exclude our liability for personal injury or death caused by our negligence or fraudulent misrepresentation or any other liability which cannot be excluded or limited under law.<br><br>
-
-                            Please read these terms and conditions carefully before using Greystar. By accessing or using the platform, you acknowledge and agree to be bound by this Agreement.
-                        </p>
+            <!-- Section 2 -->
+            <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; border: 1px solid rgba(10, 34, 69, 0.06); box-shadow: 0 2px 8px rgba(10, 34, 69, 0.04);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 10px; background: #EFF6FF; color: #0077D4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">
+                        2
                     </div>
+                    <div style="font-size: 14px; font-weight: 800; color: #0A2245;">Company Policies &amp; Integrity</div>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.6;">
+                    <p style="margin: 0 0 8px 0;"><strong>2.1. System Allocation:</strong> Property lot packages are algorithmic. Once assigned, cancellation or abandonment of bookings is strictly restricted to preserve inventory consistency.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>2.2. Prohibited Conduct:</strong> Inappropriate account usage, artificial queue manipulation, or syndication will trigger immediate suspension.</p>
+                    <p style="margin: 0;"><strong>2.3. Compliance Verification:</strong> Greystar reserves the right to conduct routine identity and KYC security screenings prior to processing high-value disbursements.</p>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
+            <!-- Section 3 -->
+            <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; border: 1px solid rgba(10, 34, 69, 0.06); box-shadow: 0 2px 8px rgba(10, 34, 69, 0.04);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 10px; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">
+                        3
+                    </div>
+                    <div style="font-size: 14px; font-weight: 800; color: #0A2245;">Data Orders &amp; Properties Optimization</div>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.6;">
+                    <p style="margin: 0 0 8px 0;"><strong>3.1. Complete Sequence:</strong> All daily assigned property packages must be completed before account reset or balance redemption.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>3.2. Minimum Balance Threshold:</strong> An active working capital balance of at least <strong>$50.00</strong> is required to generate and accept property lots.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>3.3. Execution Timeframe:</strong> Allocated lots must be completed within 24 hours of assignment. Extensions must be reported in advance to Customer Concierge.</p>
+                    <p style="margin: 0;"><strong>3.4. Ultimate Lots:</strong> Daily allocations may contain 0-3 high-yield Ultimate packages with accelerated commission multiples.</p>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; border: 1px solid rgba(10, 34, 69, 0.06); box-shadow: 0 2px 8px rgba(10, 34, 69, 0.04);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 10px; background: #ECFDF5; color: #10B981; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">
+                        4
+                    </div>
+                    <div style="font-size: 14px; font-weight: 800; color: #0A2245;">Redemption &amp; Payout Policy</div>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.6;">
+                    <p style="margin: 0 0 8px 0;"><strong>4.1. Eligibility:</strong> Redemption requests are submitted via the secure payout console once all daily tasks have settled.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>4.2. Minimum Withdrawal:</strong> Standard minimum payout is <strong>$50.00</strong>, with no fees charged by the company (standard blockchain network gas applies).</p>
+                    <p style="margin: 0 0 8px 0;"><strong>4.3. Processing SLA:</strong> Redemption approvals are processed within <strong>20 minutes</strong> during regular concierge operating hours (11:00 - 23:00 EST).</p>
+                    <p style="margin: 0;"><strong>4.4. Integrity Score:</strong> Accounts must maintain an integrity credit rating of <strong>100</strong> for automated payout clearance.</p>
+                </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; border: 1px solid rgba(10, 34, 69, 0.06); box-shadow: 0 2px 8px rgba(10, 34, 69, 0.04);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 10px; background: #F8FAFC; color: #64748B; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">
+                        5
+                    </div>
+                    <div style="font-size: 14px; font-weight: 800; color: #0A2245;">Liability &amp; Dispute Resolution</div>
+                </div>
+                <div style="font-size: 12px; color: #475569; line-height: 1.6;">
+                    <p style="margin: 0 0 8px 0;"><strong>5.1. Blockchain Irreversibility:</strong> Users are responsible for double-checking crypto addresses. Greystar cannot reverse incorrect blockchain transfers.</p>
+                    <p style="margin: 0 0 8px 0;"><strong>5.2. Working Capital:</strong> Users are responsible for ensuring sufficient working capital to complete assigned lot packages.</p>
+                    <p style="margin: 0;"><strong>5.3. Jurisdiction:</strong> Any arbitration or regulatory dispute will be adjudicated in the state of New York under applicable commercial statutes.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ======================================================================
+             Support & Questions Card
+             ====================================================================== -->
+        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 18px; padding: 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+                <div style="font-size: 13px; font-weight: 800; color: #1E3A8A;">Questions About Company Policies?</div>
+                <div style="font-size: 11px; color: #3B82F6; margin-top: 2px;">Our concierges are ready to assist you.</div>
+            </div>
+            <a href="{{ url('/support') }}" style="background: #0077D4; color: #FFFFFF; padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 119, 212, 0.25);">
+                Contact Support
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Floating 5-Tab Navigation -->
+@include('user.layout.mobile-nav')
 @endsection

@@ -16,4 +16,12 @@ class OrderList extends Model
         'status',
         'image',
     ];
+
+    /**
+     * Get the additional gallery images for this order list item.
+     */
+    public function images()
+    {
+        return $this->hasMany(OrderListImage::class, 'order_list_id');
+    }
 }
