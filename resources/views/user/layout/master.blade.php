@@ -29,7 +29,7 @@
     <link rel='stylesheet' id="creote-color-switcher-css" href='assets/css/scss/elements/color-switcher/color.css'
         type='text/css' media='all' />
     <!-- Greystar Design System -->
-    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}" type="text/css" media="all" />
+    <link rel="stylesheet" href="{{ asset('css/greystar-design-system.css') }}?v={{ filemtime(public_path('css/greystar-design-system.css')) }}" type="text/css" media="all" />
     <!-- Style-->
     <!----woocommerce---->
     <link rel='stylesheet' href='assets/css/woocommerce-layout.css' type='text/css' media='all' />
